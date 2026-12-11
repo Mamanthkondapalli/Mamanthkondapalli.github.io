@@ -1,887 +1,123 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mamanth Kondapalli — Machine Learning & Data Engineer</title>
-<meta name="description" content="Machine Learning & Data Engineer — healthcare RAG platforms, Spark pipelines at TB scale, MLOps on Azure. Cincinnati, Ohio.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --page:#eeece6; --paper:#ffffff; --line:#dcd8cd; --code-bg:#f6f6f3; --code-line:#e6e4dd;
-  --ink:#1c1c1a; --soft:#6b6b64; --faint:#9a988f;
-  --jblue:#3572a5; --jorange:#c0532a; --green:#2ca02c; --mpl-blue:#1f77b4; --mpl-orange:#ff7f0e; --red:#d62728;
-  --mono:'JetBrains Mono',monospace; --sans:'Inter',sans-serif;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--page);color:var(--ink);font-family:var(--sans);line-height:1.6;
-  background-image:radial-gradient(rgba(28,28,26,.05) 1px,transparent 1px);background-size:22px 22px}
-::selection{background:#cfe3f5}
-a{color:var(--jblue);text-decoration:none}
-a:hover{text-decoration:underline}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{
-  outline:2px solid var(--jblue);outline-offset:2px;border-radius:3px}
-.mono{font-family:var(--mono)}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3ef">
+  <meta name="description" content="Mamanth Kondapalli is an AI engineer in Cincinnati who builds generative AI applications, retrieval systems, and model-serving infrastructure.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mamanth Kondapalli — AI Engineer">
+  <meta property="og:description" content="Machine learning and generative AI work, projects, and experience.">
+  <title>Mamanth Kondapalli — AI Engineer</title>
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxNzIwMmEiLz48dGV4dCB4PSIxMCIgeT0iNDMiIGZpbGw9IiNmZmYiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjI3IiBmb250LXdlaWdodD0iNzAwIj5NSzwvdGV4dD48Y2lyY2xlIGN4PSI1MyIgY3k9IjQ4IiByPSI0IiBmaWxsPSIjMzE1ZmY0Ii8+PC9zdmc+Cg==" type="image/svg+xml">
+  <style>
+:root{--paper:#f4f3ef;--white:#fff;--ink:#17202a;--muted:#66717a;--line:#d8d9d4;--blue:#315ff4;--blue-dark:#214bda;--lime:#d9f36b;--mist:#e6e9e4;--serif:Georgia,'Times New Roman',serif;--sans:'DM Sans',Arial,sans-serif;--display:'Manrope',Arial,sans-serif;--mono:'DM Mono',monospace;--max:1180px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65}a{color:inherit}button{font:inherit}.section-wrap{width:min(var(--max),calc(100% - 64px));margin-inline:auto}.skip-link{position:absolute;left:12px;top:-50px;background:var(--ink);color:#fff;padding:10px 14px;z-index:20}.skip-link:focus{top:12px}.site-header{height:78px;width:min(var(--max),calc(100% - 64px));margin:auto;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.wordmark{text-decoration:none;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-1.5px}.wordmark span{color:var(--blue)}.primary-nav{display:flex;align-items:center;gap:34px}.primary-nav a{text-decoration:none;font-size:13px;font-weight:600;color:#404a52}.primary-nav a:hover,.text-link:hover{color:var(--blue)}.primary-nav .nav-contact{border:1px solid #aeb2ad;border-radius:100px;padding:9px 15px;color:var(--ink)}.nav-contact span{margin-left:7px;color:var(--blue)}.menu-toggle{display:none}.hero{display:grid;grid-template-columns:1.04fr .96fr;gap:48px;align-items:center;padding-block:82px 74px;min-height:572px}.eyebrow,.mono-label,.hero-meta,.visual-label,.visual-index,.card-topline,.visual-caption,.project-facts span,.timeline-date,.tag-row span,.metric-note,.forecast-head,.forecast-legend,.chart-head,.chart-foot{font-family:var(--mono);letter-spacing:.07em;font-size:10px}.eyebrow{margin:0 0 22px;color:#59636b;font-weight:500}.status-dot,.pulse{display:inline-block;width:8px;height:8px;background:#70a83d;border-radius:50%;margin-right:8px;box-shadow:0 0 0 4px #70a83d1c}.eyebrow-divider{color:#a0a8aa;padding:0 7px}.hero h1{max-width:640px;font-family:var(--display);font-size:clamp(44px,5vw,66px);line-height:1.08;letter-spacing:-.065em;margin:0 0 23px;font-weight:700}.hero h1 em,.about-copy h2 em{font-family:var(--serif);font-weight:400;color:var(--blue);letter-spacing:-.045em}.hero-summary{max-width:545px;font-size:17px;color:#59636b;line-height:1.7;margin:0}.hero-actions{display:flex;align-items:center;gap:25px;margin-top:31px}.button{min-height:48px;padding:13px 18px;border-radius:5px;text-decoration:none;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:20px;transition:transform .2s,background .2s}.button:hover{transform:translateY(-2px)}.button-dark{background:var(--ink);color:#fff}.button-dark:hover{background:var(--blue)}.button span{font-size:17px}.text-link{text-decoration:none;font-size:13px;font-weight:700}.text-link span{color:var(--blue);margin-left:5px}.hero-meta{display:flex;gap:23px;color:#81898c;margin-top:41px;font-size:9px}.hero-visual{height:382px;background:#e8ebe5;border:1px solid #d8ddd6;border-radius:7px;position:relative;overflow:hidden}.visual-grid{position:absolute;inset:0;background-image:linear-gradient(#cfd6d033 1px,transparent 1px),linear-gradient(90deg,#cfd6d033 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(transparent,#000 13%,#000 84%,transparent)}.visual-label{position:absolute;color:#6e7a7c;font-size:9px;z-index:3}.label-top{top:22px;left:24px;right:24px;display:flex;align-items:center}.label-top>span:last-child{margin-left:auto}.pulse{width:6px;height:6px;background:var(--blue);box-shadow:none;margin-right:8px}.label-bottom{bottom:21px;left:24px;right:24px;display:flex;justify-content:space-between}.flow-node{position:absolute;width:120px;height:100px;background:#f9faf7;border:1px solid #d5dad2;border-radius:7px;z-index:2;padding:14px;box-shadow:0 12px 30px #28393c0b;display:flex;flex-direction:column}.node-a{left:7%;top:35%}.node-b{left:37%;top:52%;background:var(--ink);color:#fff;border-color:var(--ink)}.node-c{right:6%;top:35%}.node-icon{font:10px var(--mono);color:var(--blue);margin-bottom:8px}.node-b .node-icon{color:var(--lime)}.flow-node strong{font:700 14px var(--display)}.flow-node small{font:10px var(--mono);color:#8a9495;margin-top:4px}.node-b small{color:#a6b1b4}.flow-lines{position:absolute;z-index:1;inset:0;width:100%;height:100%;fill:var(--blue)}.flow-lines path{fill:none;stroke:#93a4e7;stroke-width:1.3;stroke-dasharray:5 5}.visual-index{position:absolute;right:17px;bottom:4px;color:#9da8a0;font-size:8px}.intro-strip{background:#e9eae5;border-block:1px solid #dadcd5}.intro-inner{min-height:77px;display:flex;align-items:center;gap:25px}.mono-label{color:#7e8889;font-size:9px;white-space:nowrap}.intro-inner p{font-size:13px;color:#536067;margin:0}.intro-inner p span{color:var(--blue);padding-inline:5px}.content-section{padding-block:91px 94px}.section-heading{display:flex;justify-content:space-between;gap:44px;align-items:end;margin-bottom:34px}.section-heading h2,.experience-section h2{font:700 clamp(28px,3vw,39px)/1.18 var(--display);letter-spacing:-.055em;margin:0;max-width:620px}.section-heading .eyebrow{margin-bottom:15px}.section-note{max-width:295px;color:var(--muted);font-size:13px;margin:0 0 4px}.project-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.project-card{background:var(--white);border:1px solid var(--line);border-radius:7px;overflow:hidden}.card-topline{height:48px;display:flex;justify-content:space-between;align-items:center;padding:0 20px;color:#758082;border-bottom:1px solid #eff0ec;font-size:9px}.project-visual{height:224px;position:relative;display:grid;place-items:center;overflow:hidden}.health-visual{background:#e9f0f2}.health-chart{width:82%;height:156px;background:#fbfcfb;border:1px solid #d5e0e1;border-radius:5px;padding:11px 13px;box-shadow:0 11px 23px #3349560e}.chart-head,.chart-foot{display:flex;justify-content:space-between;color:#859192;font-size:8px}.chart-tag{color:#4f6c72}.chart-content{height:105px;display:flex;align-items:center;gap:27px;padding-left:8px}.score-ring{width:73px;height:73px;border-radius:50%;border:5px solid #97d6ca;display:flex;align-items:center;justify-content:center;flex-direction:column;background:conic-gradient(#c9eee7 0 77%,transparent 77%)}.score-ring strong{font:700 15px var(--display)}.score-ring small{font:8px var(--mono);color:#7b8687}.chart-lines{display:grid;gap:10px;width:58%}.chart-lines i{height:6px;border-radius:5px;background:#e7efee}.chart-lines i:nth-child(1){width:92%;background:#badfd7}.chart-lines i:nth-child(2){width:78%}.chart-lines i:nth-child(3){width:85%}.chart-lines i:nth-child(4){width:61%}.chart-lines i:nth-child(5){width:73%}.visual-caption{position:absolute;bottom:13px;left:18px;color:#8b9695;font-size:8px}.forecast-visual{background:#f2ede2}.forecast-panel{width:83%;background:#fbf9f3;border:1px solid #e0d9cb;border-radius:5px;padding:12px 15px 10px;box-shadow:0 11px 23px #5745220b}.forecast-head,.forecast-legend{display:flex;justify-content:space-between;color:#928a7a;font-size:8px}.forecast-panel svg{width:100%;height:110px;margin-top:5px;overflow:visible}.chart-area{fill:#f7e4aa;opacity:.55}.chart-line{fill:none;stroke:#d29d2c;stroke-width:2}.forecast-dash{fill:none;stroke:var(--blue);stroke-width:2;stroke-dasharray:4 4}.forecast-cut{stroke:#b6ac9a;stroke-dasharray:3 4}.forecast-legend{justify-content:flex-start;gap:18px;font-size:7px}.forecast-legend span{display:flex;gap:5px;align-items:center}.forecast-legend i{height:2px;width:12px;background:#d29d2c}.forecast-legend span+span i{background:var(--blue)}.project-body{padding:19px 20px 20px}.project-body h3{font:700 19px/1.3 var(--display);letter-spacing:-.04em;margin:0 0 9px}.project-body>p:not(.link-pending){font-size:13px;color:var(--muted);line-height:1.65;margin:0}.project-facts{display:flex;align-items:center;gap:12px;margin-top:17px;padding-top:15px;border-top:1px solid #eceee9;flex-wrap:wrap}.project-facts span{color:#879091;font-size:8px}.project-facts strong{font:700 13px var(--display);color:var(--blue)}.link-pending{font-size:11px;color:#7a8585;margin:15px 0 0!important}.metric-note{font-size:9px;color:#788283;margin:14px 0 0;letter-spacing:.015em}.experience-section{background:#e9eae5;border-block:1px solid #d9dbd5;padding-block:82px 85px}.experience-section .section-heading{margin-bottom:31px}.timeline{border-top:1px solid #cfd3cb}.timeline-item{display:grid;grid-template-columns:220px 1fr;gap:30px;padding:27px 0 29px;border-bottom:1px solid #cfd3cb}.timeline-date{color:#7b8585;padding-top:6px;font-size:9px}.timeline-title{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.timeline-title h3{font:700 19px var(--display);margin:0;letter-spacing:-.035em}.timeline-title span{font-size:12px;color:#6e7878}.timeline-content>p{font-size:13px;color:#5e696a;max-width:720px;margin:9px 0 13px}.tag-row{display:flex;gap:7px;flex-wrap:wrap}.tag-row span{background:#f6f7f3;color:#6f7a7a;border:1px solid #d7dbd4;border-radius:3px;padding:4px 7px;font-size:8px}.about-section{display:grid;grid-template-columns:1fr 1fr;gap:72px;padding-block:91px 93px}.about-copy h2{font:700 clamp(32px,3.4vw,46px)/1.15 var(--display);letter-spacing:-.06em;margin:0 0 21px}.about-copy>p:last-child{color:var(--muted);font-size:15px;max-width:510px;line-height:1.75}.about-details{display:grid;gap:14px}.education-card,.skills-card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:21px 23px}.education-card{display:grid;gap:16px}.education-card .mono-label,.skills-card .mono-label{margin-bottom:3px}.education-card>div{display:grid;grid-template-columns:1fr auto;gap:3px 15px}.education-card strong{font:700 13px var(--display)}.education-card span:not(.mono-label){font-size:11px;color:var(--muted)}.education-card small{font:9px var(--mono);color:var(--blue);grid-column:2;grid-row:1 / span 2;align-self:center}.skills-card p{font-size:12px;color:var(--muted);line-height:1.8;margin:9px 0 0}.contact-section{background:var(--ink);color:#fff;padding-block:70px 68px}.contact-inner{display:flex;justify-content:space-between;align-items:center;gap:45px}.contact-inner .eyebrow{color:#a9b5b7;margin-bottom:14px}.contact-inner h2{font:700 clamp(32px,4vw,48px)/1.1 var(--display);letter-spacing:-.06em;margin:0 0 15px}.contact-inner>div:first-child>p:last-child{color:#b7c1c1;font-size:13px;margin:0}.contact-actions{display:grid;justify-items:start;gap:13px;min-width:200px}.button-light{background:var(--lime);color:#1c2525}.button-light:hover{background:#e7ff93}.contact-github{text-decoration:none;font-size:12px;color:#d4dddd}.contact-github span{color:var(--lime);padding-left:5px}.contact-placeholder{font-size:10px;color:#9ca8a8}.site-footer{min-height:78px;display:flex;align-items:center;gap:25px}.site-footer p{font-size:10px;color:#7b8585;margin:0}.site-footer>span{font:8px var(--mono);color:#8b9493;margin-left:auto;letter-spacing:.05em}
+@media(max-width:850px){.hero{grid-template-columns:1fr;gap:40px;padding-top:62px}.hero-copy{max-width:660px}.hero-visual{height:350px}.about-section{gap:34px}.timeline-item{grid-template-columns:170px 1fr}}
+@media(max-width:640px){.section-wrap,.site-header{width:min(100% - 36px,var(--max))}.site-header{height:68px}.menu-toggle{border:1px solid var(--line);background:transparent;border-radius:4px;width:42px;height:39px;display:grid;align-content:center;justify-content:center;gap:5px}.menu-toggle span{width:16px;height:1px;background:var(--ink)}.primary-nav{display:none;position:absolute;z-index:10;top:68px;left:0;right:0;padding:18px;background:var(--paper);border-bottom:1px solid var(--line);align-items:stretch;gap:0}.primary-nav.is-open{display:flex;flex-direction:column}.primary-nav a{padding:11px 2px}.primary-nav .nav-contact{border:0;padding:11px 2px}.hero{padding-block:57px 54px;min-height:auto}.hero h1{font-size:clamp(41px,12vw,58px)}.hero-summary{font-size:15px}.hero-actions{gap:16px;flex-wrap:wrap}.hero-meta{gap:12px;font-size:8px}.hero-visual{height:300px}.flow-node{width:100px;height:91px;padding:11px}.node-a{left:4%;top:37%}.node-b{left:36%;top:53%}.node-c{right:3%;top:37%}.intro-inner{min-height:auto;padding-block:18px;display:block}.intro-inner p{font-size:12px;margin-top:7px;line-height:1.7}.content-section,.experience-section{padding-block:63px}.section-heading{display:block}.section-heading h2,.experience-section h2{font-size:31px}.section-note{margin-top:14px}.project-grid{grid-template-columns:1fr}.project-visual{height:210px}.timeline-item{grid-template-columns:1fr;gap:8px;padding-block:21px}.timeline-date{padding:0}.timeline-title{gap:9px}.timeline-title h3{font-size:17px}.about-section{grid-template-columns:1fr;gap:25px;padding-block:65px}.about-copy h2{font-size:38px}.contact-section{padding-block:54px}.contact-inner{display:block}.contact-actions{margin-top:25px}.site-footer{min-height:auto;padding-block:19px;flex-wrap:wrap;gap:10px 18px}.site-footer p{flex:1 1 calc(100% - 60px)}.site-footer>span{margin-left:0;flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 
-/* ================= notebook chrome ================= */
-.app{max-width:960px;margin:26px auto 80px;padding:0 14px}
-.nb{background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden;
-  box-shadow:0 1px 2px rgba(28,28,26,.06),0 16px 44px rgba(28,28,26,.10)}
-.titlebar{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);
-  background:#faf9f6}
-.nblogo{width:22px;height:22px;flex:none}
-.titlebar .fname{font-weight:700;font-size:.95rem}
-.titlebar .fname small{color:var(--faint);font-weight:500}
-.titlebar .trust{margin-left:auto;font-family:var(--mono);font-size:.7rem;color:var(--faint);
-  border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:#fff}
-.menubar{display:flex;gap:2px;padding:4px 10px;border-bottom:1px solid var(--line);background:#faf9f6;
-  font-size:.8rem;color:var(--soft)}
-.menubar span{padding:3px 9px;border-radius:5px;cursor:default}
-.menubar span:hover{background:#efece4}
-@media(max-width:640px){.menubar{display:none}}
-.toolbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:6px;flex-wrap:wrap;
-  padding:8px 12px;border-bottom:1px solid var(--line);background:rgba(250,249,246,.94);backdrop-filter:blur(8px)}
-.toolbar .tbtn{font-family:var(--mono);font-size:.75rem;padding:6px 12px;border:1px solid var(--line);
-  border-radius:6px;background:#fff;color:var(--ink);cursor:pointer;transition:all .15s}
-.toolbar .tbtn:hover{border-color:var(--jblue);color:var(--jblue);text-decoration:none}
-.toolbar .tbtn.primary{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:700}
-.toolbar .tbtn.primary:hover{background:var(--jblue);border-color:var(--jblue);color:#fff}
-.kernel{margin-left:auto;display:flex;align-items:center;gap:7px;font-family:var(--mono);
-  font-size:.72rem;color:var(--soft)}
-.kdot{width:10px;height:10px;border-radius:50%;background:var(--green);transition:background .2s}
-.kdot.busy{background:var(--mpl-orange);animation:kblink .5s steps(1) infinite}
-@keyframes kblink{50%{opacity:.35}}
-
-/* ================= cells ================= */
-.cells{padding:10px 0 26px}
-.cell{display:grid;grid-template-columns:92px 1fr;gap:0;padding:7px 16px 7px 0;position:relative}
-@media(max-width:640px){.cell{grid-template-columns:56px 1fr;padding-right:10px}}
-.gutter{text-align:right;padding-right:12px;user-select:none}
-.in-label{font-family:var(--mono);font-size:.72rem;color:var(--jblue);white-space:pre;display:block;
-  padding-top:10px}
-.out-label{font-family:var(--mono);font-size:.72rem;color:var(--jorange);white-space:pre;display:block;
-  padding-top:10px}
-@media(max-width:640px){.in-label,.out-label{font-size:.6rem}}
-.runbtn{display:block;margin:4px 12px 0 auto;width:26px;height:26px;border-radius:50%;
-  border:1px solid var(--line);background:#fff;color:var(--soft);cursor:pointer;font-size:.62rem;
-  line-height:1;transition:all .15s;opacity:.45}
-.cell:hover .runbtn,.runbtn:focus-visible{opacity:1;border-color:var(--green);color:var(--green)}
-.runbtn:hover{background:var(--green);border-color:var(--green);color:#fff;transform:scale(1.08)}
-.src{font-family:var(--mono);font-size:.84rem;line-height:1.65;background:var(--code-bg);
-  border:1px solid var(--code-line);border-radius:6px;padding:10px 14px;overflow-x:auto;white-space:pre}
-.cell.running .src{border-color:var(--mpl-orange);box-shadow:0 0 0 1px var(--mpl-orange)}
-@media(max-width:640px){.src{font-size:.72rem}}
-/* syntax colors */
-.k{color:#008000;font-weight:700}   /* keyword */
-.s{color:#ba2121}                    /* string */
-.f{color:#0000ff}                    /* function */
-.c{color:#8a8a83;font-style:italic}  /* comment */
-.n{color:#666}                       /* number */
-.op{color:#a2a2a0}
-/* output area */
-.outrow{display:grid;grid-template-columns:92px 1fr;padding:2px 16px 6px 0}
-@media(max-width:640px){.outrow{grid-template-columns:56px 1fr;padding-right:10px}}
-body.js .outrow{opacity:0;transform:translateY(6px);transition:opacity .45s ease,transform .45s ease}
-body.js .outrow.shown{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){body.js .outrow{opacity:1;transform:none;transition:none}}
-.output{padding:10px 4px 6px 2px;font-size:.9rem;min-width:0}
-.output pre{font-family:var(--mono);font-size:.8rem;line-height:1.7;white-space:pre-wrap;color:var(--ink)}
-.stream{font-family:var(--mono);font-size:.8rem;color:var(--soft)}
-
-/* markdown cells */
-.cell.md{grid-template-columns:92px 1fr}
-@media(max-width:640px){.cell.md{grid-template-columns:56px 1fr}}
-.mdbody{padding:14px 4px 6px 2px;max-width:70ch}
-.mdbody h1{font-size:clamp(1.9rem,4.6vw,2.9rem);font-weight:800;letter-spacing:-.03em;line-height:1.08;
-  margin-bottom:12px}
-.mdbody h1 .hl{background:linear-gradient(transparent 62%,#ffe9a8 62%)}
-.mdbody h2{font-size:clamp(1.25rem,2.8vw,1.7rem);font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
-.mdbody h2 .idx{color:var(--faint);font-family:var(--mono);font-weight:500;font-size:.8em;margin-right:8px}
-.mdbody p{color:var(--soft);margin-top:6px}
-.mdbody p b{color:var(--ink)}
-.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.badge{font-family:var(--mono);font-size:.72rem;padding:4px 11px;border-radius:999px;border:1px solid var(--line);
-  background:#fff;color:var(--soft)}
-.badge.live{border-color:#bfe3c4;background:#eef8ef;color:#1e7a2e}
-.badge.live::before{content:'●';margin-right:6px;animation:pulseop 2s infinite}
-@keyframes pulseop{50%{opacity:.35}}
-
-/* status table (out) */
-.kv{border-collapse:collapse;font-size:.85rem;width:100%;max-width:560px}
-.kv td{padding:7px 14px;border:1px solid var(--code-line)}
-.kv td:first-child{font-family:var(--mono);font-size:.75rem;color:var(--soft);background:var(--code-bg);width:38%}
-.kv tr:nth-child(even) td:last-child{background:#fcfcfa}
-
-/* metric tiles (out) */
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:720px}
-@media(max-width:720px){.tiles{grid-template-columns:1fr 1fr}}
-.tile{border:1px solid var(--code-line);border-radius:8px;padding:14px 14px 11px;background:#fff;
-  border-top:3px solid var(--mpl-blue)}
-.tile:nth-child(2){border-top-color:var(--mpl-orange)}
-.tile:nth-child(3){border-top-color:var(--green)}
-.tile:nth-child(4){border-top-color:var(--red)}
-.tile .num{font-family:var(--mono);font-size:1.5rem;font-weight:700}
-.tile .num small{font-size:.95rem}
-.tile .lbl{font-size:.74rem;color:var(--soft);margin-top:2px;line-height:1.45}
-
-/* experience (out) */
-.xp{max-width:72ch}
-.xp .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:4px}
-.xp .head h3{font-size:1.08rem;font-weight:700}
-.xp .head .org{font-family:var(--mono);font-size:.82rem;color:var(--jblue)}
-.xp .head .when{margin-left:auto;font-family:var(--mono);font-size:.72rem;color:var(--faint)}
-.xp ul{list-style:none;margin-top:8px}
-.xp li{padding-left:20px;position:relative;font-size:.9rem;color:#3d3d38;margin-bottom:8px}
-.xp li::before{content:'▸';position:absolute;left:2px;color:var(--green)}
-.xp li b{color:var(--ink);font-weight:600}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.tag{font-family:var(--mono);font-size:.68rem;color:var(--soft);background:var(--code-bg);
-  border:1px solid var(--code-line);padding:2px 9px;border-radius:4px}
-
-/* ================= project widgets (out) ================= */
-.widget{border:1px solid var(--code-line);border-radius:8px;background:#fff;max-width:640px;overflow:hidden}
-.wg-head{display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid var(--code-line);
-  background:var(--code-bg);font-family:var(--mono);font-size:.72rem;color:var(--soft)}
-.wg-head b{color:var(--ink);font-weight:700;font-size:.8rem}
-.wg-head .wlive{margin-left:auto;color:#1e7a2e}
-.wg-head .wlive::before{content:'●';margin-right:5px;animation:pulseop 2s infinite}
-.wg-desc{padding:12px 14px 0;font-size:.85rem;color:var(--soft)}
-.wg-desc b{color:var(--ink)}
-.wg-stat{padding:8px 14px 0;font-family:var(--mono);font-size:.72rem;color:var(--jorange)}
-.wg-demo{margin:12px 14px 14px;border:1px dashed #cfcdc4;border-radius:6px;padding:12px;background:#fdfdfb;
-  font-family:var(--mono)}
-.wg-demo .hint{font-size:.66rem;color:var(--faint);letter-spacing:.05em;margin-bottom:8px}
-.wg-demo .hint::before{content:'⚡ ';color:var(--mpl-orange)}
-.wg-demo label{display:block;font-size:.7rem;color:var(--soft);margin:7px 0 1px}
-.wg-demo label output{color:var(--ink);float:right;font-weight:700}
-.wg-demo input[type=range]{width:100%;accent-color:var(--mpl-blue);cursor:pointer;height:20px}
-.wg-demo select{width:100%;background:#fff;color:var(--ink);border:1px solid var(--line);
-  border-radius:5px;padding:6px 8px;font-family:var(--mono);font-size:.76rem;cursor:pointer}
-.wg-demo .chk{display:flex;align-items:center;gap:8px;font-size:.73rem;color:var(--soft);margin:9px 0 1px;cursor:pointer}
-.wg-demo .chk input{accent-color:var(--mpl-blue);width:14px;height:14px;cursor:pointer}
-.wg-demo .readout{display:flex;gap:14px;flex-wrap:wrap;margin-top:11px;padding-top:9px;
-  border-top:1px dashed #dcdad2;font-size:.7rem;color:var(--soft)}
-.wg-demo .readout b{display:block;font-size:.92rem;color:var(--ink);font-weight:700}
-.wg-demo .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
-.wg-demo .chip{font-size:.64rem;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--soft);background:#fff}
-.wg-demo .chip.hot{color:var(--red);border-color:#f0c2c2;background:#fdf1f1}
-.wg-demo .chip.ok{color:#1e7a2e;border-color:#bfe3c4;background:#eef8ef}
-.wg-demo svg{display:block;width:100%;height:auto}
-.gauge-wrap{display:flex;align-items:center;gap:16px;margin-top:8px}
-.gauge-num{font-size:1.4rem;font-weight:700}
-.gauge-tier{font-size:.62rem;letter-spacing:.08em;color:var(--faint)}
-.wg-links{padding:0 14px 13px;font-family:var(--mono);font-size:.76rem;display:flex;gap:16px}
-.wg-links a{display:inline-flex;align-items:center;gap:6px}
-.wg-links svg{width:14px;height:14px}
-/* tabs */
-.tabs{display:flex;gap:6px;margin-bottom:10px}
-.tabs button{font-family:var(--mono);font-size:.68rem;padding:4px 10px;border-radius:5px;
-  border:1px solid var(--line);background:#fff;color:var(--soft);cursor:pointer;transition:all .15s}
-.tabs button:hover{color:var(--ink);border-color:var(--faint)}
-.tabs button[aria-selected=true]{background:var(--mpl-blue);color:#fff;border-color:var(--mpl-blue)}
-/* churn bar */
-.pbar{height:13px;border-radius:999px;background:var(--code-bg);border:1px solid var(--code-line);
-  overflow:hidden;margin-top:5px}
-.pbar i{display:block;height:100%;border-radius:999px;transition:width .35s ease,background .35s ease}
-/* cohort */
-.cohort{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;font-size:.6rem;text-align:center}
-.cohort span{padding:5px 0;border-radius:3px;color:var(--soft)}
-.cohort .cell-v{font-weight:600}
-/* rfm */
-.rfm-row{display:grid;grid-template-columns:84px 1fr 36px;align-items:center;gap:8px;
-  font-size:.68rem;color:var(--soft);margin-bottom:6px}
-.rfm-bar{height:11px;border-radius:3px;background:var(--code-bg);overflow:hidden}
-.rfm-bar i{display:block;height:100%;border-radius:3px;transition:width .6s ease}
-
-/* stack / education / contact outputs */
-.pipcols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;max-width:760px}
-@media(max-width:760px){.pipcols{grid-template-columns:1fr}}
-.pipcols h3{font-family:var(--mono);font-size:.7rem;font-weight:700;letter-spacing:.1em;
-  text-transform:uppercase;color:var(--jblue);margin-bottom:8px}
-.deg{display:flex;gap:14px;flex-wrap:wrap;max-width:760px}
-.deg .card{flex:1;min-width:240px;border:1px solid var(--code-line);border-radius:8px;padding:14px 16px;background:#fff}
-.deg .gpa{font-family:var(--mono);font-size:.68rem;color:#1e7a2e;background:#eef8ef;border:1px solid #bfe3c4;
-  border-radius:999px;padding:2px 10px;display:inline-block;margin-bottom:8px}
-.deg h3{font-size:.98rem;font-weight:700}
-.deg p{font-size:.82rem;color:var(--soft);margin-top:3px}
-.contact-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-.cbtn{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.8rem;
-  padding:9px 16px;border-radius:6px;border:1px solid var(--line);color:var(--ink);background:#fff;
-  transition:all .15s}
-.cbtn:hover{text-decoration:none;transform:translateY(-2px);border-color:var(--jblue);color:var(--jblue)}
-.cbtn.solid{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:700}
-.cbtn.solid:hover{background:var(--jblue);border-color:var(--jblue);color:#fff}
-.cbtn svg{width:15px;height:15px}
-.exit0{font-family:var(--mono);font-size:.74rem;color:var(--faint);margin-top:16px}
-.exit0 b{color:#1e7a2e}
-
-footer{max-width:960px;margin:18px auto 0;padding:0 14px;text-align:center;
-  font-family:var(--mono);font-size:.72rem;color:var(--faint)}
-
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  html{scroll-behavior:auto}
-}
+.legacy-anchor{display:block;position:relative;scroll-margin-top:5.5rem}
 </style>
+  
 </head>
 <body>
-
-<div class="app">
-<div class="nb">
-
-  <!-- title bar -->
-  <div class="titlebar">
-    <svg class="nblogo" viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="12" cy="12" r="10" fill="none" stroke="#c0532a" stroke-width="2.4"/>
-      <circle cx="12" cy="12" r="4" fill="#3572a5"/>
-    </svg>
-    <span class="fname">portfolio.ipynb <small>— Mamanth Kondapalli</small></span>
-    <span class="trust">Trusted · Python 3 (ipykernel)</span>
-  </div>
-
-  <!-- decorative menu -->
-  <div class="menubar" aria-hidden="true">
-    <span>File</span><span>Edit</span><span>View</span><span>Insert</span>
-    <span>Run</span><span>Kernel</span><span>Help</span>
-  </div>
-
-  <!-- functional toolbar -->
-  <div class="toolbar">
-    <button class="tbtn primary" id="runall">⏵⏵ Run All</button>
-    <a class="tbtn" href="#sec-xp">experience</a>
-    <a class="tbtn" href="#sec-pj">projects</a>
-    <a class="tbtn" href="#sec-st">stack</a>
-    <a class="tbtn" href="#sec-ct">contact</a>
-    <span class="kernel"><span class="kdot" id="kdot"></span><span id="kstat">Kernel: idle</span></span>
-  </div>
-
-  <div class="cells">
-
-  <!-- ===== md: intro ===== -->
-  <div class="cell md">
-    <div class="gutter"></div>
-    <div class="mdbody">
-      <h1>Hi, I'm <span class="hl">Mamanth Kondapalli</span>.<br>I ship ML systems that survive production.</h1>
-      <p>Machine Learning &amp; Data Engineer. I build the plumbing that makes AI useful —
-      <b>RAG platforms</b> that read millions of clinical documents, <b>Spark pipelines</b> that move
-      terabytes before breakfast, and <b>MLOps</b> that ships models in days, not weeks.</p>
-      <div class="badges">
-        <span class="badge live">open to opportunities</span>
-        <span class="badge">📍 Cincinnati, OH</span>
-        <span class="badge">ML Engineer @ Cigna</span>
-        <span class="badge">MEng CS · 4.0 GPA</span>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="Mamanth Kondapalli home">MK<span>.</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span></button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+      <a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact" class="nav-contact">Contact <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero section-wrap" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> AI ENGINEER <span class="eyebrow-divider">/</span> CINCINNATI, OHIO</p>
+        <h1 id="hero-title">I build LLM applications, retrieval systems, and <em>AI infrastructure.</em></h1>
+        <p class="hero-summary">I build RAG systems that connect LLMs to enterprise knowledge, and deploy model-serving workloads with Python, Go, Docker, and Kubernetes.</p>
+        <div class="hero-actions"><a class="button button-dark" href="#work">Explore selected work <span aria-hidden="true">↓</span></a><a class="text-link" href="#contact">Contact <span aria-hidden="true">↘</span></a></div>
+        <div class="hero-meta"><span>PYTHON · GO · RAG</span><span>UC M.ENG. · 2026</span></div>
       </div>
-    </div>
-  </div>
-
-  <!-- ===== code: status ===== -->
-  <div class="cell code" data-cell>
-    <div class="gutter"><span class="in-label">In [ ]:</span>
-      <button class="runbtn" aria-label="Run cell">▶</button></div>
-    <div class="cellmain">
-<pre class="src"><span class="k">from</span> career <span class="k">import</span> Engineer
-
-me <span class="op">=</span> Engineer(<span class="s">"Mamanth Kondapalli"</span>)
-me.<span class="f">status</span>()</pre>
-    </div>
-  </div>
-  <div class="outrow" data-out>
-    <div class="gutter"><span class="out-label">Out[ ]:</span></div>
-    <div class="output">
-      <table class="kv">
-        <tr><td>status</td><td>🟢 open to opportunities</td></tr>
-        <tr><td>current_role</td><td>ML Engineer @ Cigna</td></tr>
-        <tr><td>uptime</td><td>3+ years in production</td></tr>
-        <tr><td>education</td><td>M.Eng. CS, Univ. of Cincinnati — 4.0 GPA</td></tr>
-        <tr><td>domains</td><td>healthcare · enterprise data</td></tr>
-        <tr><td>core_stack</td><td>Python · Spark · Azure · LangChain</td></tr>
-      </table>
-    </div>
-  </div>
-
-  <!-- ===== code: impact metrics ===== -->
-  <div class="cell code" data-cell>
-    <div class="gutter"><span class="in-label">In [ ]:</span>
-      <button class="runbtn" aria-label="Run cell">▶</button></div>
-    <div class="cellmain">
-<pre class="src">me.impact.<span class="f">summary</span>()  <span class="c"># numbers from real production systems</span></pre>
-    </div>
-  </div>
-  <div class="outrow" data-out>
-    <div class="gutter"><span class="out-label">Out[ ]:</span></div>
-    <div class="output">
-      <div class="tiles">
-        <div class="tile"><div class="num"><span data-count="4.8" data-dec="1">0</span><small>M</small></div><div class="lbl">clinical documents processed / year</div></div>
-        <div class="tile"><div class="num"><span data-count="8.7" data-dec="1">0</span><small> TB</small></div><div class="lbl">of data moved through pipelines daily</div></div>
-        <div class="tile"><div class="num"><span data-count="34">0</span><small>M</small></div><div class="lbl">LLM tokens saved / month via caching</div></div>
-        <div class="tile"><div class="num"><span data-count="28">0</span></div><div class="lbl">production ML models supported</div></div>
+      <div class="hero-visual" aria-label="Illustration of data moving through an AI workflow" role="img">
+        <div class="visual-grid"></div>
+        <div class="visual-label label-top"><span class="pulse"></span> MODEL WORKFLOW <span>01—03</span></div>
+        <div class="flow-node node-a"><span class="node-icon">01</span><strong>Data</strong><small>structured + text</small></div>
+        <div class="flow-node node-b"><span class="node-icon">02</span><strong>Model</strong><small>predict + retrieve</small></div>
+        <div class="flow-node node-c"><span class="node-icon">03</span><strong>Workflow</strong><small>API + dashboard</small></div>
+        <svg class="flow-lines" viewBox="0 0 460 330" aria-hidden="true"><path d="M125 143 C172 143 158 206 207 206"/><path d="M285 206 C333 206 315 143 365 143"/><circle cx="157" cy="153" r="4"/><circle cx="326" cy="190" r="4"/></svg>
+        <div class="visual-label label-bottom"><span>FROM DATA TO A DECISION</span><span>PY · ML · API</span></div>
+        <div class="visual-index">SYSTEMS / 01</div>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <!-- ===== md: experience ===== -->
-  <div class="cell md" id="sec-xp">
-    <div class="gutter"></div>
-    <div class="mdbody"><h2><span class="idx">01</span>Experience</h2>
-    <p>Every role, a stage in the pipeline.</p></div>
-  </div>
+    <section class="intro-strip"><div class="section-wrap intro-inner"><span class="mono-label">CURRENT FOCUS</span><p>Generative AI <span>·</span> Retrieval-augmented generation <span>·</span> Distributed inference <span>·</span> MLOps</p></div></section>
 
-  <!-- cigna -->
-  <div class="cell code" data-cell>
-    <div class="gutter"><span class="in-label">In [ ]:</span>
-      <button class="runbtn" aria-label="Run cell">▶</button></div>
-    <div class="cellmain">
-<pre class="src">career.<span class="f">show</span>(<span class="s">"cigna"</span>, role=<span class="s">"ML Engineer"</span>, since=<span class="s">"2025-09"</span>)</pre>
-    </div>
-  </div>
-  <div class="outrow" data-out>
-    <div class="gutter"><span class="out-label">Out[ ]:</span></div>
-    <div class="output">
-      <div class="xp">
-        <div class="head"><h3>ML Engineer</h3><span class="org">@ Cigna</span><span class="when">Sep 2025 — now</span></div>
-        <ul>
-          <li>Architected a <b>RAG platform</b> (LangChain, Azure OpenAI, AI Search, Pinecone) automating healthcare policy interpretation — <b>4.8M clinical documents/year</b>, review time cut from <b>18 min to under 7</b>.</li>
-          <li>Engineered ML pipelines on Azure ML + Databricks with Feature Store and MLflow — <b>28 production models</b>, release cycles down from <b>12 days to 4</b>.</li>
-          <li>Optimized LLM inference with prompt caching, semantic retrieval, and streaming — <b>34M fewer tokens/month</b> at <b>&lt;1.8s</b> latency.</li>
-          <li>Built event-driven pipelines (Event Hubs, Delta Lake, Spark) processing <b>1.2 TB/day</b> for near-real-time fraud detection features.</li>
-          <li>Standardized CI/CD across <b>18 microservices</b> on AKS with Terraform + GitHub Actions; added LLM observability with LangSmith, Recall@K, and hallucination analysis.</li>
-        </ul>
-        <div class="tags"><span class="tag">LangChain</span><span class="tag">Azure OpenAI</span><span class="tag">Pinecone</span><span class="tag">Databricks</span><span class="tag">MLflow</span><span class="tag">AKS</span><span class="tag">Terraform</span></div>
+    <section class="content-section section-wrap" id="work" aria-labelledby="work-title">
+      <div class="section-heading"><div><p class="eyebrow">01 / SELECTED WORK</p><h2 id="work-title"><span class="legacy-anchor" aria-hidden="true" id="sec-pj"></span>Projects with a practical question behind them.</h2></div><p class="section-note">Machine learning projects in healthcare risk prediction and retail demand forecasting.</p></div>
+      <div class="project-grid">
+        <article class="project-card project-card-health">
+          <div class="card-topline"><span>HEALTH ANALYTICS</span><span>01</span></div>
+          <div class="project-visual health-visual" aria-hidden="true"><div class="health-chart"><div class="chart-head"><span>RISK OVERVIEW</span><span class="chart-tag">MODEL OUTPUT</span></div><div class="chart-content"><div class="score-ring"><strong>0.77</strong><small>AUC</small></div><div class="chart-lines"><i></i><i></i><i></i><i></i><i></i></div></div><div class="chart-foot"><span>PUBLIC HEALTH DATA</span><span>SCIKIT-LEARN</span></div></div><span class="visual-caption">PREDICTIVE HEALTHCARE</span></div>
+          <div class="project-body"><h3>Predictive Healthcare Analytics Platform</h3><p>Uses public health data to estimate chronic disease risk and shows the contributing factors in a Flask dashboard.</p><div class="project-facts"><span>REPORTED AUC</span><strong>0.77</strong><span>PYTHON · FLASK · POSTGRESQL</span></div><p><a class="text-link" href="https://github.com/Mamanthkondapalli/healthcare-risk-platform" target="_blank" rel="noopener noreferrer">View project on GitHub <span aria-hidden="true">↗</span></a></p></div>
+        </article>
+        <article class="project-card project-card-forecast">
+          <div class="card-topline"><span>DEMAND FORECASTING</span><span>02</span></div>
+          <div class="project-visual forecast-visual" aria-hidden="true"><div class="forecast-panel"><div class="forecast-head"><span>DEMAND / FORECAST</span><span>WEEKLY</span></div><svg viewBox="0 0 440 180" role="presentation"><path class="chart-area" d="M0 137 L48 118 L92 127 L136 90 L180 103 L224 69 L268 80 L312 42 L356 56 L400 22 L440 35 L440 180 L0 180 Z"/><path class="chart-line" d="M0 137 L48 118 L92 127 L136 90 L180 103 L224 69 L268 80 L312 42 L356 56 L400 22 L440 35"/><path class="forecast-dash" d="M312 42 L356 56 L400 22 L440 35"/><line x1="312" y1="14" x2="312" y2="166" class="forecast-cut"/></svg><div class="forecast-legend"><span><i></i> OBSERVED DEMAND</span><span><i></i> MODEL FORECAST</span></div></div><span class="visual-caption">INVENTORY PLANNING</span></div>
+          <div class="project-body"><h3>Dynamic Inventory Forecasting and Optimization</h3><p>Forecasts retail demand with Prophet and connects projections to inventory analysis through SQL and a Streamlit dashboard.</p><div class="project-facts"><span>REPORTED MAPE</span><strong>&lt; 5%</strong><span>30% FEWER PROJECTED STOCKOUTS IN SIMULATION</span></div><p><a class="text-link" href="https://github.com/Mamanthkondapalli/inventory-forecasting-optimization" target="_blank" rel="noopener noreferrer">View project on GitHub <span aria-hidden="true">↗</span></a></p></div>
+        </article>
       </div>
-    </div>
-  </div>
+      <p class="metric-note">The project figures are résumé-reported evaluation results. The stockout figure is from a simulation, not a production rollout.</p>
+    </section>
 
-  <!-- tcs -->
-  <div class="cell code" data-cell>
-    <div class="gutter"><span class="in-label">In [ ]:</span>
-      <button class="runbtn" aria-label="Run cell">▶</button></div>
-    <div class="cellmain">
-<pre class="src">career.<span class="f">show</span>(<span class="s">"tcs"</span>, role=<span class="s">"Data Engineer"</span>, span=(<span class="s">"2022-02"</span>, <span class="s">"2024-06"</span>))</pre>
-    </div>
-  </div>
-  <div class="outrow" data-out>
-    <div class="gutter"><span class="out-label">Out[ ]:</span></div>
-    <div class="output">
-      <div class="xp">
-        <div class="head"><h3>Data Engineer</h3><span class="org">@ TCS</span><span class="when">Feb 2022 — Jun 2024</span></div>
-        <ul>
-          <li>Designed batch + streaming ETL with PySpark, ADF, and Databricks — <b>7.5 TB/day across 45+ production pipelines</b> for finance and customer analytics.</li>
-          <li>Built dimensional models on Delta Lake (partitioning, Z-ordering, compaction) — reporting time from <b>52 min to 18</b>, powering <b>600+ dashboards</b>.</li>
-          <li>Created reusable ingestion frameworks cutting new-source onboarding from <b>10 days to 3</b>.</li>
-          <li>Tuned Spark (AQE, broadcast joins, caching) saving <b>~1,900 Databricks compute hours/year</b>.</li>
-          <li>Delivered feature-ready datasets for <b>14 ML use cases</b> including churn and demand forecasting.</li>
-        </ul>
-        <div class="tags"><span class="tag">PySpark</span><span class="tag">Delta Lake</span><span class="tag">Airflow</span><span class="tag">Azure Data Factory</span><span class="tag">SQL</span><span class="tag">Azure DevOps</span></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===== md: projects ===== -->
-  <div class="cell md" id="sec-pj">
-    <div class="gutter"></div>
-    <div class="mdbody"><h2><span class="idx">02</span>Projects</h2>
-    <p>Don't take my word for it — <b>every output below is a live widget</b>. Drag the sliders, flip the toggles.</p></div>
-  </div>
-
-  <!-- project 1: healthcare -->
-  <div class="cell code" data-cell>
-    <div class="gutter"><span class="in-label">In [ ]:</span>
-      <button class="runbtn" aria-label="Run cell">▶</button></div>
-    <div class="cellmain">
-<pre class="src"><span class="k">from</span> projects <span class="k">import</span> healthcare_analytics
-
-healthcare_analytics.<span class="f">demo</span>(interactive=<span class="k">True</span>)</pre>
-    </div>
-  </div>
-  <div class="outrow" data-out>
-    <div class="gutter"><span class="out-label">Out[ ]:</span></div>
-    <div class="output">
-      <div class="widget">
-        <div class="wg-head"><b>Predictive Healthcare Analytics</b><span>CI ✓</span><span class="wlive">running</span></div>
-        <p class="wg-desc">Full-stack chronic-disease risk platform: clinically driven feature engineering (WHO/AHA/ADA thresholds), <b>explainable risk scoring</b> with a preventative-care what-if simulator, REST API, and a Flask dashboard backed by PostgreSQL.</p>
-        <p class="wg-stat">AUC 0.79/0.81 on 253K CDC records · SHAP explainability · Dockerized Flask + Postgres</p>
-        <div class="wg-demo">
-          <p class="hint">interactive — the model scores in your browser</p>
-          <label>age <output id="hc-age-o">52</output></label>
-          <input type="range" id="hc-age" min="20" max="80" value="52" aria-label="Patient age">
-          <label>BMI <output id="hc-bmi-o">29</output></label>
-          <input type="range" id="hc-bmi" min="18" max="45" value="29" aria-label="Body mass index">
-          <label>fasting glucose (mg/dL) <output id="hc-glu-o">118</output></label>
-          <input type="range" id="hc-glu" min="70" max="200" value="118" aria-label="Fasting glucose">
-          <label>systolic BP (mmHg) <output id="hc-bp-o">132</output></label>
-          <input type="range" id="hc-bp" min="90" max="180" value="132" aria-label="Systolic blood pressure">
-          <div class="gauge-wrap">
-            <svg viewBox="0 0 110 62" style="width:110px;flex:none" aria-hidden="true">
-              <path d="M8 55 A47 47 0 0 1 102 55" fill="none" stroke="#e6e4dd" stroke-width="9" stroke-linecap="round"/>
-              <path id="hc-arc" d="M8 55 A47 47 0 0 1 102 55" fill="none" stroke="#2ca02c" stroke-width="9"
-                stroke-linecap="round" stroke-dasharray="147.6" stroke-dashoffset="147.6"/>
-            </svg>
-            <div>
-              <div class="gauge-num" id="hc-risk" role="status" aria-live="polite">—</div>
-              <div class="gauge-tier">10-YEAR CHRONIC-DISEASE RISK</div>
-            </div>
+    <section class="experience-section" id="experience" aria-labelledby="experience-title"><div class="section-wrap"><div class="section-heading"><div><p class="eyebrow">02 / EXPERIENCE</p><h2 id="experience-title"><span class="legacy-anchor" aria-hidden="true" id="sec-xp"></span>From model development to production AI.</h2></div><p class="section-note">Enterprise retrieval, distributed serving, and reproducible model deployments.</p></div>
+      <div class="timeline">
+        <article class="timeline-item">
+          <div class="timeline-date">SEPTEMBER 2025 – PRESENT</div>
+          <div class="timeline-content">
+            <div class="timeline-title"><h3>AI Engineer</h3><span>Scale AI · USA</span></div>
+            <p>Develop enterprise RAG systems for knowledge bases with 100,000+ documents. Build asynchronous services with Python, Go, Kafka, Redis, and gRPC, and deploy distributed model serving on Kubernetes.</p>
+            <div class="tag-row"><span>PYTHON</span><span>GO</span><span>LANGCHAIN</span><span>MILVUS</span><span>RAY SERVE</span><span>KUBERNETES</span></div>
           </div>
-          <div class="chips" id="hc-chips"></div>
-        </div>
-        <div class="wg-links"><a href="https://github.com/Mamanthkondapalli/healthcare-risk-platform" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>view source on GitHub</a></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- project 2: inventory -->
-  <div class="cell code" data-cell>
-    <div class="gutter"><span class="in-label">In [ ]:</span>
-      <button class="runbtn" aria-label="Run cell">▶</button></div>
-    <div class="cellmain">
-<pre class="src"><span class="k">from</span> projects <span class="k">import</span> inventory_forecasting
-
-inventory_forecasting.<span class="f">demo</span>(scenario=<span class="s">"promo"</span>)</pre>
-    </div>
-  </div>
-  <div class="outrow" data-out>
-    <div class="gutter"><span class="out-label">Out[ ]:</span></div>
-    <div class="output">
-      <div class="widget">
-        <div class="wg-head"><b>Inventory Forecasting &amp; Optimization</b><span>CI ✓</span><span class="wlive">running</span></div>
-        <p class="wg-desc"><b>Prophet demand forecasting</b> with a promo-scenario planner, SQL-driven safety-stock and reorder-point optimization, financial impact analysis, and a Streamlit dashboard for analysts.</p>
-        <p class="wg-stat">MAPE 3.5% avg · stockouts 22 → 0 in simulation</p>
-        <div class="wg-demo">
-          <p class="hint">interactive — toggle the promo scenario, watch the plan react</p>
-          <svg id="inv-chart" viewBox="0 0 320 140" role="img" aria-label="Demand history and forecast chart">
-            <line x1="200" y1="8" x2="200" y2="118" stroke="#dcdad2" stroke-dasharray="3 3"/>
-            <text x="204" y="16" fill="#9a988f" font-size="8" font-family="monospace">today</text>
-            <polygon id="inv-band" fill="rgba(44,160,44,.14)"/>
-            <polyline id="inv-hist" fill="none" stroke="#1f77b4" stroke-width="2" stroke-linejoin="round"/>
-            <polyline id="inv-fc" fill="none" stroke="#2ca02c" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
-            <text x="8" y="132" fill="#9a988f" font-size="8" font-family="monospace">last 12 weeks</text>
-            <text x="230" y="132" fill="#2ca02c" font-size="8" font-family="monospace">forecast +6w</text>
-          </svg>
-          <label class="chk"><input type="checkbox" id="inv-promo"> simulate promotion week (+32% demand lift)</label>
-          <div class="readout">
-            <div>safety stock<b id="inv-ss">—</b></div>
-            <div>reorder point<b id="inv-rop">—</b></div>
-            <div>stockout risk<b id="inv-risk">—</b></div>
+        </article>
+        <article class="timeline-item">
+          <div class="timeline-date">FEBRUARY 2022 – JUNE 2024</div>
+          <div class="timeline-content">
+            <div class="timeline-title"><h3>Machine Learning Engineer</h3><span>Kanerika · India</span></div>
+            <p>Developed classification, regression, and predictive analytics models that reached up to 87% F1 on selected use cases. Built Spark and Kafka pipelines, served models through FastAPI, and tracked experiments and deployments with MLflow.</p>
+            <div class="tag-row"><span>PYTORCH</span><span>TENSORFLOW</span><span>SCIKIT-LEARN</span><span>SPARK</span><span>FASTAPI</span><span>MLFLOW</span></div>
           </div>
-        </div>
-        <div class="wg-links"><a href="https://github.com/Mamanthkondapalli/inventory-forecasting-optimization" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>view source on GitHub</a></div>
+        </article>
       </div>
-    </div>
-  </div>
+    </div></section>
 
-  <!-- project 3: retail -->
-  <div class="cell code" data-cell>
-    <div class="gutter"><span class="in-label">In [ ]:</span>
-      <button class="runbtn" aria-label="Run cell">▶</button></div>
-    <div class="cellmain">
-<pre class="src"><span class="k">from</span> projects <span class="k">import</span> retail_analytics
+    <section class="about-section section-wrap" id="about" aria-labelledby="about-title"><div class="about-copy"><p class="eyebrow">03 / ABOUT</p><h2 id="about-title">Engineering background.<br><em>Applied AI focus.</em></h2><p>I’m Mamanth Kondapalli, an AI engineer based in Cincinnati, Ohio. I have 3+ years of experience across machine learning, generative AI, and backend engineering. I focus on retrieval quality, inference performance, and keeping models reliable in production.</p></div><div class="about-details"><div class="education-card"><span class="mono-label">EDUCATION</span><div><strong>Master of Engineering in Computer Science</strong><span>University of Cincinnati · May 2026</span></div><div><strong>Bachelor of Technology in Computer Science</strong><span>CVR College of Engineering · May 2024</span></div></div><div class="skills-card"><span class="legacy-anchor" aria-hidden="true" id="sec-st"></span><span class="mono-label">TOOLS I USE</span><p>Python, Go, C++, PyTorch, TensorFlow, LangChain, LangGraph, LlamaIndex, Milvus, Pinecone, Kafka, vLLM, Docker, Kubernetes, AWS, GCP, and MLflow.</p></div></div></section>
 
-retail_analytics.<span class="f">kpi_explorer</span>(views=[<span class="s">"revenue"</span>, <span class="s">"rfm"</span>, <span class="s">"retention"</span>])</pre>
-    </div>
-  </div>
-  <div class="outrow" data-out>
-    <div class="gutter"><span class="out-label">Out[ ]:</span></div>
-    <div class="output">
-      <div class="widget">
-        <div class="wg-head"><b>Retail Analytics Platform</b><span>CI ✓</span><span class="wlive">running</span></div>
-        <p class="wg-desc">End-to-end analytics over <b>100K+ Olist orders</b>: ETL into a star schema, 30 KPI SQL queries (RFM, cohort retention, CLV, ROAS), and a five-page Streamlit executive dashboard with data-quality tests.</p>
-        <p class="wg-stat">100K+ orders · 30 KPIs · star schema</p>
-        <div class="wg-demo">
-          <p class="hint">interactive — three of the 30 KPIs, click through</p>
-          <div class="tabs" role="tablist" aria-label="KPI views">
-            <button role="tab" aria-selected="true" data-view="rev">revenue</button>
-            <button role="tab" aria-selected="false" data-view="rfm">RFM segments</button>
-            <button role="tab" aria-selected="false" data-view="coh">retention</button>
-          </div>
-          <div id="ra-rev">
-            <svg viewBox="0 0 320 120" role="img" aria-label="Monthly revenue bar chart"><g id="ra-bars"></g></svg>
-            <div class="readout"><div>best month<b>Dec — R$547k</b></div><div>YoY growth<b style="color:#1e7a2e">+38%</b></div></div>
-          </div>
-          <div id="ra-rfm" hidden></div>
-          <div id="ra-coh" hidden>
-            <div class="cohort" id="ra-grid"></div>
-            <div class="readout"><div>m1 retention avg<b>46%</b></div><div>best cohort<b>2018-Q4</b></div></div>
-          </div>
-        </div>
-        <div class="wg-links"><a href="https://github.com/Mamanthkondapalli/retail-analytics-platform" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>view source on GitHub</a></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- project 4: churn -->
-  <div class="cell code" data-cell>
-    <div class="gutter"><span class="in-label">In [ ]:</span>
-      <button class="runbtn" aria-label="Run cell">▶</button></div>
-    <div class="cellmain">
-<pre class="src"><span class="k">from</span> projects <span class="k">import</span> churn_prediction
-
-churn_prediction.<span class="f">score_customer</span>(interactive=<span class="k">True</span>)</pre>
-    </div>
-  </div>
-  <div class="outrow" data-out>
-    <div class="gutter"><span class="out-label">Out[ ]:</span></div>
-    <div class="output">
-      <div class="widget">
-        <div class="wg-head"><b>Customer Churn Prediction</b><span>CI ✓</span><span class="wlive">running</span></div>
-        <p class="wg-desc">Churn prediction and retention analysis pipeline: feature engineering over customer behavior data, <b>model comparison</b>, and retention-strategy insights for prioritizing at-risk segments.</p>
-        <p class="wg-stat">scikit-learn · retention playbooks</p>
-        <div class="wg-demo">
-          <p class="hint">interactive — build a customer, see their churn risk</p>
-          <label for="ch-contract">contract type</label>
-          <select id="ch-contract">
-            <option value="1.1">month-to-month</option>
-            <option value="0">one year</option>
-            <option value="-1">two year</option>
-          </select>
-          <label>tenure (months) <output id="ch-ten-o">14</output></label>
-          <input type="range" id="ch-ten" min="0" max="72" value="14" aria-label="Customer tenure in months">
-          <label>monthly charges ($) <output id="ch-chg-o">78</output></label>
-          <input type="range" id="ch-chg" min="20" max="120" value="78" aria-label="Monthly charges">
-          <label class="chk"><input type="checkbox" id="ch-sup"> has tech support add-on</label>
-          <div class="readout" style="border:none;padding-top:2px">
-            <div style="flex:1;min-width:180px">churn probability
-              <div class="pbar"><i id="ch-bar" style="width:0%;background:#2ca02c"></i></div>
-            </div>
-            <div>risk<b id="ch-tier" role="status" aria-live="polite">—</b></div>
-          </div>
-          <div class="chips"><span class="chip" id="ch-action" style="width:100%">—</span></div>
-        </div>
-        <div class="wg-links"><a href="https://github.com/Mamanthkondapalli/Customer-Churn-Prediction-Retention-Analysis" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>view source on GitHub</a></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="cell md">
-    <div class="gutter"></div>
-    <div class="mdbody"><p style="font-size:.78rem;color:var(--faint)">* demos are simplified in-browser models seeded with each project's real outputs — the full pipelines live in the repos.</p></div>
-  </div>
-
-  <!-- ===== md: stack ===== -->
-  <div class="cell md" id="sec-st">
-    <div class="gutter"></div>
-    <div class="mdbody"><h2><span class="idx">03</span>Stack</h2>
-    <p>Tools I reach for.</p></div>
-  </div>
-
-  <div class="cell code" data-cell>
-    <div class="gutter"><span class="in-label">In [ ]:</span>
-      <button class="runbtn" aria-label="Run cell">▶</button></div>
-    <div class="cellmain">
-<pre class="src"><span class="op">!</span>pip list <span class="op">--</span>production</pre>
-    </div>
-  </div>
-  <div class="outrow" data-out>
-    <div class="gutter"><span class="out-label">Out[ ]:</span></div>
-    <div class="output">
-      <div class="pipcols">
-        <div><h3>ML &amp; GenAI</h3>
-          <div class="tags"><span class="tag">RAG</span><span class="tag">LLMs</span><span class="tag">LangChain</span><span class="tag">Azure OpenAI</span><span class="tag">NLP / NER</span><span class="tag">Transformers</span><span class="tag">Semantic Search</span><span class="tag">Scikit-learn</span><span class="tag">Prompt Engineering</span></div></div>
-        <div><h3>Data Engineering</h3>
-          <div class="tags"><span class="tag">Apache Spark</span><span class="tag">PySpark</span><span class="tag">Databricks</span><span class="tag">Delta Lake</span><span class="tag">Airflow</span><span class="tag">ETL / ELT</span><span class="tag">Streaming</span><span class="tag">Data Modeling</span><span class="tag">SQL</span></div></div>
-        <div><h3>Cloud &amp; MLOps</h3>
-          <div class="tags"><span class="tag">Azure ML</span><span class="tag">Data Factory</span><span class="tag">Event Hubs</span><span class="tag">ADLS Gen2</span><span class="tag">AKS</span><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">Terraform</span><span class="tag">GitHub Actions</span><span class="tag">MLflow</span><span class="tag">LangSmith</span><span class="tag">OpenTelemetry</span></div></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="cell code" data-cell>
-    <div class="gutter"><span class="in-label">In [ ]:</span>
-      <button class="runbtn" aria-label="Run cell">▶</button></div>
-    <div class="cellmain">
-<pre class="src">education.<span class="f">transcript</span>()</pre>
-    </div>
-  </div>
-  <div class="outrow" data-out>
-    <div class="gutter"><span class="out-label">Out[ ]:</span></div>
-    <div class="output">
-      <div class="deg">
-        <div class="card"><span class="gpa">GPA 4.0 / 4.0</span>
-          <h3>M.Eng. Computer Science</h3><p>University of Cincinnati — Cincinnati, Ohio · May 2026</p></div>
-        <div class="card"><span class="gpa">GPA 3.5 / 4.0</span>
-          <h3>B.Tech Computer Science</h3><p>CVR College of Engineering — Hyderabad, India</p></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===== contact ===== -->
-  <div class="cell md" id="sec-ct">
-    <div class="gutter"></div>
-    <div class="mdbody"><h2><span class="idx">04</span>Contact</h2>
-    <p>Whether it's a RAG platform, a terabyte-scale pipeline, or an ML system that needs to ship — I'm interested.</p></div>
-  </div>
-
-  <div class="cell code" data-cell>
-    <div class="gutter"><span class="in-label">In [ ]:</span>
-      <button class="runbtn" aria-label="Run cell">▶</button></div>
-    <div class="cellmain">
-<pre class="src">me.<span class="f">contact</span>(reason=<span class="s">"let's build something reliable"</span>)</pre>
-    </div>
-  </div>
-  <div class="outrow" data-out>
-    <div class="gutter"><span class="out-label">Out[ ]:</span></div>
-    <div class="output">
-      <div class="contact-btns">
-        <a class="cbtn solid" href="mailto:kondapallimamanth@gmail.com">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>
-          kondapallimamanth@gmail.com</a>
-        <a class="cbtn" href="https://github.com/Mamanthkondapalli" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.53-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.8 1.18 1.83 1.18 3.09 0 4.43-2.69 5.4-5.26 5.68.41.36.78 1.05.78 2.13v3.16c0 .31.21.66.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-          GitHub</a>
-        <a class="cbtn" href="tel:+15132598979">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          +1 (513) 259-8979</a>
-      </div>
-      <p class="exit0">process finished with <b>exit code 0</b></p>
-    </div>
-  </div>
-
-  </div><!-- /cells -->
-</div><!-- /nb -->
-</div><!-- /app -->
-
-<footer>notebook last saved by Mamanth Kondapalli · Cincinnati, OH · no frameworks, no trackers — just one .ipynb-shaped HTML file</footer>
-
+    <section class="contact-section" id="contact" aria-labelledby="contact-title"><div class="section-wrap contact-inner"><div><p class="eyebrow">04 / CONTACT</p><h2 id="contact-title"><span class="legacy-anchor" aria-hidden="true" id="sec-ct"></span>Have a problem worth<br>building around?</h2><p>I’m interested in roles building generative AI applications, ML systems, and the infrastructure that keeps them running.</p></div><div class="contact-actions"><a class="button button-light" href="https://github.com/Mamanthkondapalli" target="_blank" rel="noopener noreferrer">GitHub profile <span aria-hidden="true">↗</span></a></div></div></section>
+  </main>
+  <footer class="site-footer section-wrap"><a class="wordmark" href="#top" aria-label="Back to top">MK<span>.</span></a><p>AI engineering · Cincinnati, Ohio</p><span>© <span id="year">2026</span> MAMANTH KONDAPALLI</span></footer>
 <script>
-document.body.classList.add('js');
-function $(id){ return document.getElementById(id); }
-function sigmoid(x){ return 1 / (1 + Math.exp(-x)); }
-var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* ================= notebook kernel engine ================= */
-(function(){
-  var execN = 0, busy = 0;
-  var kdot = $('kdot'), kstat = $('kstat');
-  function kernelBusy(on){
-    busy += on ? 1 : -1;
-    kdot.classList.toggle('busy', busy > 0);
-    kstat.textContent = busy > 0 ? 'Kernel: busy' : 'Kernel: idle';
-  }
-  // pair each code cell with the output row that follows it
-  var cells = Array.prototype.slice.call(document.querySelectorAll('[data-cell]'));
-  cells.forEach(function(cell){
-    var next = cell.nextElementSibling;
-    cell._out = (next && next.hasAttribute('data-out')) ? next : null;
+(() => {
+  const menuButton = document.querySelector('.menu-toggle');
+  const nav = document.querySelector('#primary-nav');
+  const year = document.querySelector('#year');
+  if (year) year.textContent = String(new Date().getFullYear());
+  if (!menuButton || !nav) return;
+  menuButton.addEventListener('click', () => {
+    const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+    menuButton.setAttribute('aria-expanded', String(!isOpen));
+    menuButton.setAttribute('aria-label', isOpen ? 'Open navigation' : 'Close navigation');
+    nav.classList.toggle('is-open', !isOpen);
   });
-  function runCell(cell){
-    if (cell.dataset.running) return;
-    execN++;
-    var n = execN;
-    var inl = cell.querySelector('.in-label');
-    var out = cell._out;
-    if (reduced){
-      inl.textContent = 'In ['+n+']:';
-      if (out){
-        out.classList.add('shown');
-        out.querySelector('.out-label').textContent = 'Out['+n+']:';
-      }
-      return;
-    }
-    cell.dataset.running = 1;
-    cell.classList.add('running');
-    inl.textContent = 'In [*]:';
-    if (out) out.classList.remove('shown');
-    kernelBusy(true);
-    setTimeout(function(){
-      inl.textContent = 'In ['+n+']:';
-      cell.classList.remove('running');
-      if (out){
-        out.querySelector('.out-label').textContent = 'Out['+n+']:';
-        out.classList.add('shown');
-      }
-      kernelBusy(false);
-      delete cell.dataset.running;
-    }, 480 + Math.random()*420);
-  }
-  // manual run buttons
-  cells.forEach(function(cell){
-    cell.querySelector('.runbtn').addEventListener('click', function(){ runCell(cell); });
-  });
-  // shift+enter runs the cell you're focused inside
-  document.addEventListener('keydown', function(e){
-    if (!(e.key === 'Enter' && e.shiftKey)) return;
-    var el = document.activeElement;
-    while (el && el !== document.body){
-      if (el.hasAttribute && el.hasAttribute('data-cell')){ e.preventDefault(); runCell(el); return; }
-      el = el.parentElement;
+  nav.addEventListener('click', (event) => {
+    if (event.target.closest('a')) {
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.setAttribute('aria-label', 'Open navigation');
+      nav.classList.remove('is-open');
     }
   });
-  // auto-run as cells scroll into view
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if (!e.isIntersecting) return;
-      if (!e.target.dataset.auto){ e.target.dataset.auto = 1; runCell(e.target); }
-      io.unobserve(e.target);
-    });
-  }, {threshold: .18});
-  cells.forEach(function(c){ io.observe(c); });
-  // run all: sequential replay from the top
-  $('runall').addEventListener('click', function(){
-    window.scrollTo({top: 0, behavior: reduced ? 'auto' : 'smooth'});
-    cells.forEach(function(cell, i){
-      cell.dataset.auto = 1;
-      setTimeout(function(){ runCell(cell); }, reduced ? 0 : i * 340);
-    });
-  });
 })();
 
-/* ================= metric count-up ================= */
-(function(){
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if (!e.isIntersecting) return;
-      e.target.querySelectorAll('[data-count]').forEach(function(n){
-        if (n.dataset.done) return;
-        n.dataset.done = 1;
-        var target = parseFloat(n.dataset.count), dec = +(n.dataset.dec || 0);
-        if (reduced){ n.textContent = target.toFixed(dec); return; }
-        var t0 = performance.now();
-        (function tick(now){
-          var p = Math.min((now - t0) / 1200, 1);
-          n.textContent = (target * (1 - Math.pow(1 - p, 3))).toFixed(dec);
-          if (p < 1) requestAnimationFrame(tick);
-        })(t0);
-      });
-      io.unobserve(e.target);
-    });
-  }, {threshold: .3});
-  document.querySelectorAll('.tiles').forEach(function(el){ io.observe(el); });
-})();
-
-/* ================= DEMO 1: healthcare risk scorer ================= */
-(function(){
-  var ARC = 147.6;
-  function score(){
-    var a = +$('hc-age').value, b = +$('hc-bmi').value,
-        g = +$('hc-glu').value, s = +$('hc-bp').value;
-    $('hc-age-o').textContent = a; $('hc-bmi-o').textContent = b;
-    $('hc-glu-o').textContent = g; $('hc-bp-o').textContent = s;
-    var contrib = {age:.55*(a-50)/15, BMI:.65*(b-27)/5, glucose:.95*(g-110)/30, 'blood pressure':.5*(s-125)/18};
-    var risk = sigmoid(-1.05 + contrib.age + contrib.BMI + contrib.glucose + contrib['blood pressure']);
-    var pct = Math.round(risk*100);
-    var color = pct < 30 ? '#2ca02c' : pct < 60 ? '#ff7f0e' : '#d62728';
-    var arc = $('hc-arc');
-    arc.setAttribute('stroke', color);
-    arc.setAttribute('stroke-dashoffset', (ARC * (1 - risk)).toFixed(1));
-    $('hc-risk').textContent = pct + '%';
-    $('hc-risk').style.color = color;
-    $('hc-chips').innerHTML = Object.keys(contrib)
-      .map(function(k){ return {k:k, v:contrib[k]}; })
-      .sort(function(x,y){ return Math.abs(y.v)-Math.abs(x.v); })
-      .slice(0,3)
-      .map(function(f){
-        var cls = f.v > .12 ? ' hot' : f.v < -.12 ? ' ok' : '';
-        return '<span class="chip'+cls+'">'+f.k+' '+(f.v>0?'↑ raises':'↓ lowers')+'</span>';
-      }).join('');
-  }
-  ['hc-age','hc-bmi','hc-glu','hc-bp'].forEach(function(id){ $(id).addEventListener('input', score); });
-  score();
-})();
-
-/* ================= DEMO 2: inventory forecast ================= */
-(function(){
-  var hist = [420,435,410,455,470,452,480,498,476,510,525,505];
-  var base = [518,530,542,538,556,570];
-  var YMIN = 360, YMAX = 880, X0 = 12, XW = 296, PTS = 18;
-  function x(i){ return X0 + XW * i / (PTS-1); }
-  function y(v){ return 118 - 106 * (v - YMIN) / (YMAX - YMIN); }
-  function pts(arr, offset){
-    return arr.map(function(v,i){ return x(i+offset).toFixed(1)+','+y(v).toFixed(1); }).join(' ');
-  }
-  function render(){
-    var promo = $('inv-promo').checked;
-    var lift = promo ? 1.32 : 1, bandW = promo ? .14 : .08;
-    var fc = base.map(function(v){ return Math.round(v*lift); });
-    var fcLine = [hist[11]].concat(fc);
-    $('inv-hist').setAttribute('points', pts(hist, 0));
-    $('inv-fc').setAttribute('points', pts(fcLine, 11));
-    var upper = fcLine.map(function(v){ return v*(1+bandW); });
-    var lower = fcLine.map(function(v){ return v*(1-bandW); }).reverse();
-    var poly = upper.map(function(v,i){ return x(i+11).toFixed(1)+','+y(v).toFixed(1); })
-      .concat(lower.map(function(v,i){ return x(17-i).toFixed(1)+','+y(v).toFixed(1); })).join(' ');
-    $('inv-band').setAttribute('points', poly);
-    var mean = fc.reduce(function(a,b){return a+b;},0) / fc.length;
-    var safety = Math.round(mean * bandW * 1.65);
-    $('inv-ss').textContent = safety + ' units';
-    $('inv-rop').textContent = Math.round(mean * 1.5 + safety).toLocaleString() + ' units';
-    var riskEl = $('inv-risk');
-    riskEl.textContent = promo ? '0.0% (covered)' : '0.4%';
-    riskEl.style.color = '#1e7a2e';
-  }
-  $('inv-promo').addEventListener('change', render);
-  render();
-})();
-
-/* ================= DEMO 3: retail KPI explorer ================= */
-(function(){
-  var rev = [310,342,365,398,371,405,433,458,441,476,512,547];
-  var months = ['J','F','M','A','M','J','J','A','S','O','N','D'];
-  var g = $('ra-bars'), max = 560, html = '';
-  rev.forEach(function(v,i){
-    var bx = 14 + i*25.5, bh = 92 * v / max, by = 100 - bh;
-    html += '<rect x="'+bx+'" y="'+by.toFixed(1)+'" width="17" height="'+bh.toFixed(1)+
-      '" rx="2" fill="'+(i===11?'#2ca02c':'rgba(31,119,180,.65)')+'"><title>'+
-      months[i]+' — R$'+v+'k</title></rect>'+
-      '<text x="'+(bx+8.5)+'" y="112" fill="#9a988f" font-size="7" font-family="monospace" text-anchor="middle">'+months[i]+'</text>';
-  });
-  g.innerHTML = html;
-  var rfm = [
-    ['Champions', 18, '#2ca02c'], ['Loyal', 26, '#1f77b4'], ['Potential', 21, '#9a988f'],
-    ['At-Risk', 19, '#ff7f0e'], ['Hibernating', 16, '#d62728']
-  ];
-  $('ra-rfm').innerHTML = rfm.map(function(r){
-    return '<div class="rfm-row"><span>'+r[0]+'</span><div class="rfm-bar"><i style="width:'+
-      (r[1]*3.4)+'%;background:'+r[2]+'"></i></div><span>'+r[1]+'%</span></div>';
-  }).join('') +
-  '<div class="readout"><div>revenue from top 2 segments<b>61%</b></div><div>win-back target<b style="color:#ff7f0e">At-Risk · 19%</b></div></div>';
-  var decay = [100, 46, 33, 27, 24, 22];
-  var grid = '<span></span>' + 'M0 M1 M2 M3 M4 M5'.split(' ').map(function(m){ return '<span>'+m+'</span>'; }).join('');
-  for (var c = 0; c < 5; c++) {
-    grid += '<span>2018-Q'+(c<4?c+1:'4*')+'</span>';
-    for (var m = 0; m < 6; m++) {
-      var v = m === 0 ? 100 : Math.max(0, Math.round(decay[m] + c*1.7 - 3));
-      var alpha = (v/130).toFixed(2);
-      grid += '<span class="cell-v" style="background:rgba(31,119,180,'+alpha+');color:'+(v>55?'#fff':'#3d3d38')+'">'+v+'</span>';
-    }
-  }
-  $('ra-grid').innerHTML = grid;
-  var views = {rev:'ra-rev', rfm:'ra-rfm', coh:'ra-coh'};
-  document.querySelectorAll('[role=tab]').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      document.querySelectorAll('[role=tab]').forEach(function(b){ b.setAttribute('aria-selected','false'); });
-      btn.setAttribute('aria-selected','true');
-      Object.keys(views).forEach(function(k){ $(views[k]).hidden = (k !== btn.dataset.view); });
-    });
-  });
-})();
-
-/* ================= DEMO 4: churn scorer ================= */
-(function(){
-  function score(){
-    var contract = +$('ch-contract').value;
-    var ten = +$('ch-ten').value, chg = +$('ch-chg').value;
-    var sup = $('ch-sup').checked;
-    $('ch-ten-o').textContent = ten; $('ch-chg-o').textContent = chg;
-    var logit = -0.85 + contract + 0.9*((24-ten)/18) + 0.5*((chg-65)/25) + (sup ? -0.7 : 0);
-    var p = sigmoid(logit), pct = Math.round(p*100);
-    var tier = pct < 25 ? 'LOW' : pct < 55 ? 'MEDIUM' : 'HIGH';
-    var color = pct < 25 ? '#2ca02c' : pct < 55 ? '#ff7f0e' : '#d62728';
-    $('ch-bar').style.width = pct + '%';
-    $('ch-bar').style.background = color;
-    $('ch-tier').textContent = pct + '% · ' + tier;
-    $('ch-tier').style.color = color;
-    $('ch-action').textContent = tier === 'HIGH'
-      ? '→ playbook: offer 1-yr contract upgrade + support bundle (saves ~$840 CLV)'
-      : tier === 'MEDIUM'
-      ? '→ playbook: proactive check-in + loyalty discount at next renewal'
-      : '→ playbook: no action needed — candidate for upsell campaign';
-  }
-  ['ch-ten','ch-chg'].forEach(function(id){ $(id).addEventListener('input', score); });
-  $('ch-contract').addEventListener('change', score);
-  $('ch-sup').addEventListener('change', score);
-  score();
-})();
 </script>
 </body>
 </html>
