@@ -52,6 +52,49 @@
 .lab-details summary{cursor:pointer;font-weight:700;width:fit-content;padding:.15rem 0}
 .lab-details p{max-width:72ch}
 @media(max-width:740px){.lab-card{grid-template-columns:1fr;gap:1rem}}
+/* Project Lab */
+.release-lab{background:#111b30;color:#f4f7ff;border:1px solid #344666;border-radius:1.25rem;overflow:hidden;margin-bottom:1.9rem;scroll-margin-top:1.5rem}
+.release-header{padding:clamp(1.2rem,4vw,2.5rem);border-bottom:1px solid #374761;background:radial-gradient(ellipse at 95% 15%,#31446d 0,transparent 60%),#17233a}
+.release-header .eyebrow{color:#c9ed96;margin:0 0 .85rem}
+.release-header h3{font:750 clamp(1.8rem,4vw,3.3rem)/1.1 var(--display);letter-spacing:-.055em;margin:0}
+.release-header p:not(.eyebrow){color:#d3def1;margin:.65rem 0 0;max-width:55ch}
+.release-body{padding:clamp(1rem,3.4vw,2rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:clamp(1rem,3vw,2.3rem)}
+.release-body fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;gap:.45rem}
+.release-body legend,.release-cut>label{font-weight:750;margin:0 0 .55rem}
+.release-choice{position:relative;display:flex;gap:.6rem;align-items:center;padding:.55rem .7rem;border:1px solid #536887;border-radius:.52rem;cursor:pointer;font-size:.9rem}
+.release-choice:has(:checked){background:#293f63;border-color:#b0caff}
+.release-choice:hover{border-color:#c9ed96}
+.release-lab :is(input,a,summary):focus-visible,.project-jumps a:focus-visible{outline:3px solid #8cafff;outline-offset:4px}
+.release-lab input{accent-color:#c9ed96}
+.release-cut{margin:1.1rem 0 .2rem;display:grid;gap:.28rem}
+.release-cut label,.release-cut output{font-size:.9rem}
+.release-cut output{float:right;font:700 .9rem var(--mono);color:#c9ed96}
+.release-cut input{width:100%;min-height:1.6rem;margin:0;cursor:pointer}
+.release-caption{margin:.25rem 0 0;color:#c0cce0;font-size:.8rem}
+.release-dashboard{min-width:0;border:1px solid #465a7b;border-radius:.7rem;padding:clamp(.8rem,2vw,1.35rem);background:#1b2a43}
+.release-verdict{display:flex;align-items:baseline;justify-content:space-between;gap:.45rem;flex-wrap:wrap;margin-bottom:.7rem}
+.release-verdict strong{background:#c9ed96;color:#182c13;border-radius:100px;padding:.22rem .62rem;font:700 .76rem/1.7 var(--mono);letter-spacing:.06em}
+.release-verdict strong[data-blocked=true]{background:#ffc6b4;color:#4d2014}
+.release-verdict span{font:.75rem var(--mono);color:#c0cce0}
+.release-metrics{display:grid;gap:.56rem;list-style:none;padding:0;margin:0}
+.release-row{display:grid;grid-template-columns:minmax(7.3rem,1.18fr) minmax(2.2rem,1fr) 3rem;align-items:center;gap:.55rem;font-size:.79rem}
+.release-row meter{width:100%;height:.85rem;min-width:0}
+.release-row meter::-webkit-meter-bar{border:0;background:#415372;border-radius:2rem}
+.release-row meter::-webkit-meter-optimum-value{background:#b4ccff;border-radius:2rem}
+.release-row meter::-moz-meter-bar{background:#b4ccff;border-radius:2rem}
+.release-row.is-regression meter::-webkit-meter-optimum-value{background:#ffb49d}
+.release-row.is-regression meter::-moz-meter-bar{background:#ffb49d}
+.release-row b{text-align:right;font:700 .76rem var(--mono)}
+.release-row.is-regression b{color:#ffc6b4}
+.release-note{margin:.85rem 0 0;padding-top:.7rem;border-top:1px solid #455b7b;font-size:.85rem;min-height:3.5rem}
+.release-footer{display:flex;flex-wrap:wrap;gap:.6rem 1.1rem;align-items:center;padding:.9rem clamp(1rem,3.4vw,2rem);border-top:1px solid #374761}
+.release-footer a{color:#d6e5ff;text-underline-offset:.22em;font-size:.85rem}
+.project-jumps{margin:0 0 1rem;display:flex;align-items:center;flex-wrap:wrap;gap:.45rem}
+.project-jumps strong{font-size:.8rem;margin-right:.3rem}
+.project-jumps a{font-size:.81rem;text-decoration:none;border:1px solid #aeb8be;padding:.35rem .65rem;border-radius:100px}
+.project-jumps a:hover{color:#214bda;border-color:#214bda}
+.lab-card{scroll-margin-top:1.2rem}
+@media(max-width:700px){.release-body{grid-template-columns:1fr}.release-verdict span{font-size:.68rem}}
 </style>
   
 </head>
@@ -88,7 +131,50 @@
     <section class="intro-strip"><div class="section-wrap intro-inner"><span class="mono-label">CURRENT FOCUS</span><p>Generative AI <span>·</span> Retrieval-augmented generation <span>·</span> Distributed inference <span>·</span> MLOps</p></div></section>
 
     <section class="content-section section-wrap" id="work" aria-labelledby="work-title">
-  <div class="section-heading"><div><p class="eyebrow">01 / SELECTED WORK</p><h2 id="work-title"><span class="legacy-anchor" aria-hidden="true" id="sec-pj"></span>Explore the projects</h2></div><p class="section-note">Three short demos and the engineering decisions behind them. Each demo runs in your browser on sample data.</p></div>
+  <div class="section-heading"><div><p class="eyebrow">01 / SELECTED WORK</p><h2 id="work-title"><span class="legacy-anchor" aria-hidden="true" id="sec-pj"></span>Explore the projects</h2></div><p class="section-note">Try the release lab, then explore three shorter demos. Everything runs in your browser on sample data.</p></div>
+  <article class="release-lab" id="release-lab" aria-labelledby="release-title">
+    <header class="release-header">
+      <p class="eyebrow">FEATURED / INTERACTIVE PROJECT LAB</p>
+      <h3 id="release-title">Would you ship this RAG update?</h3>
+      <p>Compare a candidate to the baseline. Change the release policy and see which regressions would stop the deploy.</p>
+    </header>
+    <div class="release-body">
+      <div>
+        <fieldset id="release-scenarios" disabled>
+          <legend>1. Pick a candidate</legend>
+          <label class="release-choice"><input type="radio" name="release-scenario" value="healthy"> Unchanged baseline</label>
+          <label class="release-choice"><input type="radio" name="release-scenario" value="ranking" checked> Alphabetical ranking</label>
+          <label class="release-choice"><input type="radio" name="release-scenario" value="abstain"> Cites without evidence</label>
+        </fieldset>
+        <div class="release-cut">
+          <label for="release-tolerance">2. Max drop per metric <output for="release-tolerance" id="release-tolerance-val">5 points</output></label>
+          <input type="range" id="release-tolerance" min="0" max="25" value="5" step="1" disabled aria-describedby="release-context">
+        </div>
+        <p class="release-caption" id="release-context">Synthetic support data: six queries, top three results. One metric above the limit blocks release.</p>
+      </div>
+      <div class="release-dashboard">
+        <div class="release-verdict"><strong id="release-decision" data-blocked="true">BLOCKED</strong><span>BASELINE: 100% PER METRIC</span></div>
+        <ul class="release-metrics" aria-label="Candidate metric scores">
+          <li class="release-row"><span>Recall@3</span><meter aria-label="Recall at three" min="0" max="100" value="100">100%</meter><b>100%</b></li>
+          <li class="release-row is-regression"><span>Reciprocal rank</span><meter aria-label="Mean reciprocal rank at three" min="0" max="100" value="90">90%</meter><b>90%</b></li>
+          <li class="release-row is-regression"><span>Citation precision</span><meter aria-label="Citation precision" min="0" max="100" value="80">80%</meter><b>80%</b></li>
+          <li class="release-row is-regression"><span>Citation coverage</span><meter aria-label="Citation coverage" min="0" max="100" value="80">80%</meter><b>80%</b></li>
+          <li class="release-row"><span>Abstention rate</span><meter aria-label="Abstention rate" min="0" max="100" value="100">100%</meter><b>100%</b></li>
+        </ul>
+        <p class="release-note" id="release-result" role="status" aria-atomic="true">Blocked: reciprocal rank, citation precision and citation coverage drop by more than 5 points.</p>
+      </div>
+    </div>
+    <footer class="release-footer">
+      <a href="https://github.com/Mamanthkondapalli/rag-release-gate">View the Python project ↗</a>
+      <a href="https://github.com/Mamanthkondapalli/rag-release-gate/actions/runs/48985861288">See the passing CI run ↗</a>
+    </footer>
+  </article>
+  <nav class="project-jumps" aria-label="Jump to other project demos">
+    <strong>More to try</strong>
+    <a href="#project-rag">Retrieval trace</a>
+    <a href="#project-health">Classifier threshold</a>
+    <a href="#project-inventory">Inventory simulator</a>
+  </nav>
   <div class="lab-list">
     <article class="lab-card" id="project-rag">
       <div class="lab-copy"><p class="eyebrow">01 / RETRIEVAL</p><h3>RAG Document Chatbot</h3><p class="lab-q">Which source should the chatbot read before answering?</p><p>The repository uses LangChain, local embeddings, and ChromaDB to retrieve passages from PDFs and text. This small demo uses keyword matching so you can see exactly why a source is picked.</p></div>
@@ -234,5 +320,51 @@
   renderRag(); renderHealth(); renderForecast();
 })();
 </script>
+<script>
+(() => {
+  'use strict';
+  // Precomputed using release_gate.py against its public synthetic support fixture.
+  const scores = {"healthy": [1.0, 1.0, 1.0, 1.0, 1.0], "ranking": [1.0, 0.9, 0.8, 0.8, 1.0], "abstain": [1.0, 1.0, 0.8333333333333334, 1.0, 0.0]};
+  const names=['recall@3','reciprocal rank','citation precision','citation coverage','abstention rate'];
+  const lab=document.getElementById('release-lab');
+  const scenarios=lab.querySelector('fieldset');
+  const tolerance=lab.querySelector('#release-tolerance');
+  const output=lab.querySelector('#release-tolerance-val');
+  const badge=lab.querySelector('#release-decision');
+  const explanation=lab.querySelector('#release-result');
+  const rows=[...lab.querySelectorAll('.release-row')];
+  const list=new Intl.ListFormat('en',{style:'long',type:'conjunction'});
+  function render() {
+    const values=scores[scenarios.querySelector(':checked').value];
+    const limit=Number(tolerance.value);
+    const limitLabel=limit+' '+(limit===1?'point':'points');
+    output.value=limitLabel;
+    const failures=[];
+    rows.forEach((row,i)=>{
+      const score=values[i]*100;
+      const blocked=100-score>limit+1e-9;
+      if(blocked) failures.push(names[i]);
+      const meter=row.querySelector('meter');
+      const label=Number(score.toFixed(1))+'%';
+      meter.value=score;
+      meter.textContent=label;
+      row.querySelector('b').textContent=label;
+      row.classList.toggle('is-regression',blocked);
+    });
+    const blocked=failures.length>0;
+    badge.textContent=blocked?'BLOCKED':'PASS';
+    badge.dataset.blocked=String(blocked);
+    explanation.textContent=blocked
+      ? 'Blocked: '+list.format(failures)+(failures.length===1?' drops':' drop')+' by more than '+limitLabel+'.'
+      : 'Pass: no metric drops by more than '+limitLabel+' on this fixture.';
+  }
+  scenarios.addEventListener('change',render);
+  tolerance.addEventListener('input',render);
+  scenarios.disabled=false;
+  tolerance.disabled=false;
+  render();
+})();
+</script>
 </body>
 </html>
+
