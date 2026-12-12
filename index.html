@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f3ef">
+  <meta name="theme-color" content="#101315">
   <meta name="description" content="Mamanth Kondapalli is an AI engineer in Cincinnati who builds generative AI applications, retrieval systems, and model-serving infrastructure.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Mamanth Kondapalli — AI Engineer">
@@ -95,6 +95,87 @@
 .project-jumps a:hover{color:#214bda;border-color:#214bda}
 .lab-card{scroll-margin-top:1.2rem}
 @media(max-width:700px){.release-body{grid-template-columns:1fr}.release-verdict span{font-size:.68rem}}
+/* Editorial design system: one visual language across the entire portfolio. */
+:root{color-scheme:dark;--paper:#101315;--white:#171c1f;--ink:#f2f5ee;--muted:#b3bfb9;--line:#35403c;--blue:#baf285;--blue-dark:#d8ffb7;--lime:#c5fa93;--mist:#202825;--display:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--sans:var(--display);--mono:ui-monospace,'SFMono-Regular',Consolas,monospace;--max:1150px}
+body{background:var(--paper);line-height:1.65}
+body::before{content:"";position:absolute;inset:0 0 auto;height:660px;pointer-events:none;background:radial-gradient(ellipse at 78% 0%,#273828 0,transparent 62%);z-index:-1}
+body{isolation:isolate}
+::selection{color:#111b14;background:#c5fa93}
+:where(a,button,summary,input,select):focus-visible{outline:3px solid #c5fa93;outline-offset:4px}
+.skip-link{background:#c5fa93;color:#111b14}
+.site-header{height:74px;border-color:var(--line)}
+.wordmark{color:var(--ink);font-weight:850;letter-spacing:-.08em}
+.primary-nav a{color:#d4ddd6;font-size:.87rem}
+.primary-nav a:hover,.text-link:hover{color:var(--lime)}
+.primary-nav .nav-contact{color:var(--lime);border-color:#637a60}
+.hero{display:block;padding-block:clamp(4.3rem,10vw,8.8rem) clamp(3.4rem,8vw,7.1rem);min-height:0}
+.hero-copy{max-width:950px}
+.hero .eyebrow{color:#ccdbc9;margin:0 0 1.45rem;letter-spacing:.12em;font-size:.71rem}
+.hero .status-dot{background:#c5fa93;box-shadow:none}
+.eyebrow-divider{color:#99ac9f}
+.hero h1{max-width:none;font-size:clamp(3.1rem,8.5vw,7.1rem);line-height:.99;letter-spacing:-.085em;margin:0;color:#f5f8f2;font-weight:790;overflow-wrap:break-word}
+.hero h1 span{color:#c5fa93}
+.hero-line{color:#e0e9df;font-size:clamp(1.17rem,2.8vw,1.78rem);font-weight:640;letter-spacing:-.035em;line-height:1.25;margin:1.55rem 0 .7rem}
+.hero-summary{max-width:57ch;color:var(--muted);font-size:clamp(.96rem,1.5vw,1.08rem)}
+.hero-actions{gap:.85rem 1.5rem;margin-top:1.75rem}
+.button{border-radius:999px;padding-inline:1.05rem}
+.button-dark,.button-light{background:#c5fa93;color:#152018}
+.button-dark:hover,.button-light:hover{background:#e2ffc8;color:#152018}
+.hero-actions .text-link{color:#dce7df;text-decoration:underline;text-underline-offset:.24em}
+.intro-strip{background:#151c19;border-color:var(--line)}
+.intro-inner{min-height:64px;gap:1.3rem}
+.mono-label,.eyebrow{color:#a5baad}
+.intro-inner p{color:#c2cdc5}
+.intro-inner p span{color:#c5fa93}
+.content-section,.about-section{padding-block:clamp(3.85rem,8vw,6.6rem)}
+.section-heading h2,.experience-section h2,.about-copy h2,.contact-inner h2{letter-spacing:-.065em}
+.section-note{color:#b7c6bc}
+.release-lab{background:#141d19;border-color:#455d4f;border-radius:1.15rem}
+.release-header{background:linear-gradient(117deg,#1d2c23,#17221d 58%,#263f2d);border-color:#455d4f}
+.release-header .eyebrow{color:#c5fa93}
+.release-header p:not(.eyebrow){color:#d3e1d5}
+.release-choice{border-color:#53695b}
+.release-choice:has(:checked){background:#2c4434;border-color:#a9d89c}
+.release-caption,.release-verdict span{color:#c6d4ca}
+.release-dashboard{background:#1b2a23;border-color:#506b5a}
+.release-row meter::-webkit-meter-bar{background:#43594d}
+.release-row meter::-webkit-meter-optimum-value{background:#aadaad}
+.release-row meter::-moz-meter-bar{background:#aadaad}
+.release-row.is-regression meter::-webkit-meter-optimum-value{background:#ffb49d}
+.release-row.is-regression meter::-moz-meter-bar{background:#ffb49d}
+.release-note,.release-footer{border-color:#4b6555}
+.release-footer a{color:#d6efda}
+.project-jumps a{border-color:#61726a;color:#deebe1}
+.project-jumps a:hover{color:#c5fa93;border-color:#c5fa93}
+.lab-list{gap:.84rem}
+.lab-card{border-radius:.9rem}
+.lab-copy>.eyebrow{color:#bad0c1}
+.lab-copy h3{color:#f3f7ef}
+.lab-copy p:not(.eyebrow):not(.lab-q),.lab-details p{color:#b9c6bf}
+.lab-panel{background:#101917;border:1px solid #3d5549}
+.lab-bar,.lab-trace span{border-color:#4a6356}
+.lab-result{background:#23352d}
+.lab-panel small{color:#cedbd3}
+.experience-section{background:#151b18;border-color:var(--line)}
+.timeline,.timeline-item{border-color:#435047}
+.timeline-date,.timeline-title span{color:#adc1b3}
+.timeline-content>p{color:#c5d0c8}
+.tag-row span{background:#233027;color:#cee0d1;border-color:#43564a}
+.about-copy h2 em{font-family:var(--display);font-style:normal;font-weight:700;color:#c5fa93}
+.education-card,.skills-card{background:#171e1a;border-radius:.85rem}
+.contact-section{background:linear-gradient(112deg,#1d2c23,#17201b);color:var(--ink);border-block:1px solid #3e5245}
+.contact-inner .eyebrow,.contact-inner>div:first-child>p:last-child{color:#c3d1c8}
+.site-footer p,.site-footer>span{color:#a8b8ae}
+@media(max-width:640px){
+ .site-header{height:66px}
+ .primary-nav{top:66px;background:#17211b}
+ .primary-nav a{padding-block:.65rem}
+ .menu-toggle span{background:#e5f2e6}
+ .hero{padding-block:3.65rem 3.15rem}
+ .hero h1{font-size:clamp(2.55rem,11.7vw,4.5rem);letter-spacing:-.075em}
+ .hero-line{margin-top:1.1rem}
+ .intro-inner{min-height:0;padding-block:.95rem}
+}
 </style>
   
 </head>
@@ -111,20 +192,10 @@
     <section class="hero section-wrap" id="top" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> AI ENGINEER <span class="eyebrow-divider">/</span> CINCINNATI, OHIO</p>
-        <h1 id="hero-title">I build LLM applications, retrieval systems, and <em>AI infrastructure.</em></h1>
-        <p class="hero-summary">I build RAG systems that connect LLMs to enterprise knowledge, and deploy model-serving workloads with Python, Go, Docker, and Kubernetes.</p>
-        <div class="hero-actions"><a class="button button-dark" href="#work">Explore selected work <span aria-hidden="true">↓</span></a><a class="text-link" href="#contact">Contact <span aria-hidden="true">↘</span></a></div>
-        <div class="hero-meta"><span>PYTHON · GO · RAG</span><span>UC M.ENG. · 2026</span></div>
-      </div>
-      <div class="hero-visual" aria-label="Illustration of data moving through an AI workflow" role="img">
-        <div class="visual-grid"></div>
-        <div class="visual-label label-top"><span class="pulse"></span> MODEL WORKFLOW <span>01—03</span></div>
-        <div class="flow-node node-a"><span class="node-icon">01</span><strong>Data</strong><small>structured + text</small></div>
-        <div class="flow-node node-b"><span class="node-icon">02</span><strong>Model</strong><small>predict + retrieve</small></div>
-        <div class="flow-node node-c"><span class="node-icon">03</span><strong>Workflow</strong><small>API + dashboard</small></div>
-        <svg class="flow-lines" viewBox="0 0 460 330" aria-hidden="true"><path d="M125 143 C172 143 158 206 207 206"/><path d="M285 206 C333 206 315 143 365 143"/><circle cx="157" cy="153" r="4"/><circle cx="326" cy="190" r="4"/></svg>
-        <div class="visual-label label-bottom"><span>FROM DATA TO A DECISION</span><span>PY · ML · API</span></div>
-        <div class="visual-index">SYSTEMS / 01</div>
+        <h1 id="hero-title">Mamanth <span>Kondapalli</span></h1>
+        <p class="hero-line">I build AI systems that can be tested before they ship.</p>
+        <p class="hero-summary">I build LLM applications, retrieval systems, and the infrastructure that runs them. My focus is on finding the right evidence, measuring what changed, and knowing when a release should stop.</p>
+        <div class="hero-actions"><a class="button button-dark" href="#release-lab">Try the Release Lab <span aria-hidden="true">↗</span></a><a class="text-link" href="#work">See all projects <span aria-hidden="true">↓</span></a></div>
       </div>
     </section>
 
@@ -259,6 +330,12 @@
     menuButton.setAttribute('aria-label', isOpen ? 'Open navigation' : 'Close navigation');
     nav.classList.toggle('is-open', !isOpen);
   });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+      menuButton.click();
+      menuButton.focus();
+    }
+  });
   nav.addEventListener('click', (event) => {
     if (event.target.closest('a')) {
       menuButton.setAttribute('aria-expanded', 'false');
@@ -367,4 +444,5 @@
 </script>
 </body>
 </html>
+
 
