@@ -407,7 +407,7 @@ body{isolation:isolate}
         </div>
         <small id="forecast-note">Reorder point = lead-time demand + 25 units of safety stock.</small>
       </div>
-      <details class="lab-details"><summary>How the project works</summary><p>Prophet estimates future demand, SQL stores forecasts and inventory inputs, and Streamlit exposes the planning workflow. This browser demo uses synthetic units and a fixed safety-stock buffer, not the trained model.</p><a class="text-link" href="https://github.com/Mamanthkondapalli/inventory-forecasting-optimization" rel="noopener noreferrer">View project on GitHub ↗</a></details>
+      <details class="lab-details"><summary>How the project works</summary><p>Prophet estimates future demand, SQL stores forecasts and inventory inputs, and Streamlit exposes the planning workflow. This browser demo uses synthetic units and a fixed safety-stock buffer, not the trained model.</p><p>On synthetic sales for five products, I compared Prophet with repeating the last observed week. Across four successive 28-day forecasts per product, mean weekly percentage error was 4.4% for Prophet and 10.2% for the baseline. The baseline won once, on granola in the final window. These are synthetic results, not retail performance.</p><a class="text-link" href="https://github.com/Mamanthkondapalli/inventory-forecasting-optimization#forecast-benchmark" rel="noopener noreferrer">See benchmark and code ↗</a></details>
     </article>
   </div>
   <noscript><p class="section-note">Enable JavaScript to use the demo controls. The case studies and GitHub links are still available.</p></noscript>
@@ -583,8 +583,3 @@ body{isolation:isolate}
 </script>
 </body>
 </html>
-
-
-
-
-
