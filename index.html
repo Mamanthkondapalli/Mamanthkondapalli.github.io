@@ -170,6 +170,8 @@ body{isolation:isolate}
 .release-row.is-regression meter::-moz-meter-bar{background:#ffb49d}
 .release-note,.release-footer{border-color:#4b6555}
 .release-footer a{color:#d6efda}
+.release-evidence{margin:.25rem 0 0;padding:.65rem .8rem;border-inline-start:2px solid #86a98c;background:rgba(181,224,190,.07);border-radius:.35rem;color:#d6efda;font-size:.85rem;line-height:1.55;overflow-wrap:anywhere}
+.release-evidence strong{color:#f1f9ee}
 .project-jumps a{border-color:#61726a;color:#deebe1}
 .project-jumps a:hover{color:#c5fa93;border-color:#c5fa93}
 .lab-list{gap:.84rem}
@@ -335,11 +337,12 @@ body{isolation:isolate}
           <li class="release-row"><span>Abstention rate</span><meter aria-label="Abstention rate" min="0" max="100" value="100">100%</meter><b>100%</b></li>
         </ul>
         <p class="release-note" id="release-result" role="status" aria-atomic="true">Blocked: reciprocal rank, citation precision and citation coverage drop by more than 5 points.</p>
+        <p class="release-evidence"><strong id="release-evidence-query">Query: “Export CSV saved reports”</strong><br><span id="release-evidence-detail">Baseline cites CSV export at rank 1. Alphabetical ranking cites the deletion policy instead. CSV export is still at rank 2, so Recall@3 stays at 100% even as citation precision drops to 80% across all six queries.</span></p>
       </div>
     </div>
     <footer class="release-footer">
       <a href="https://github.com/Mamanthkondapalli/rag-release-gate">View the Python project ↗</a>
-      <a href="https://github.com/Mamanthkondapalli/rag-release-gate/actions/runs/48985861288">See the passing CI run ↗</a>
+      <a href="https://github.com/Mamanthkondapalli/rag-release-gate/actions/runs/49120978005">See all three cases in CI ↗</a>
     </footer>
   </article>
   <nav class="showcase-index" aria-label="Explore more project demos">
@@ -541,6 +544,11 @@ body{isolation:isolate}
   'use strict';
   // Precomputed using release_gate.py against its public synthetic support fixture.
   const scores = {"healthy": [1.0, 1.0, 1.0, 1.0, 1.0], "ranking": [1.0, 0.9, 0.8, 0.8, 1.0], "abstain": [1.0, 1.0, 0.8333333333333334, 1.0, 0.0]};
+  const evidence = {
+    healthy: ['Query: “Export CSV saved reports”', 'Both runs cite the CSV export guide at rank 1. The retrieved evidence and citation agree.'],
+    ranking: ['Query: “Export CSV saved reports”', 'Baseline cites CSV export at rank 1. Alphabetical ranking cites the deletion policy instead. CSV export is still at rank 2, so Recall@3 stays at 100% even as citation precision drops to 80% across all six queries.'],
+    abstain: ['Query: “What are Neptune’s orbital characteristics?”', 'The fixture has no relevant source. The baseline abstains, but the candidate cites the account guide anyway. The only unanswerable query now has a citation, so abstention falls to 0%.']
+  };
   const names=['recall@3','reciprocal rank','citation precision','citation coverage','abstention rate'];
   const lab=document.getElementById('release-lab');
   const scenarios=lab.querySelector('fieldset');
@@ -548,10 +556,16 @@ body{isolation:isolate}
   const output=lab.querySelector('#release-tolerance-val');
   const badge=lab.querySelector('#release-decision');
   const explanation=lab.querySelector('#release-result');
+  const evidenceQuery=lab.querySelector('#release-evidence-query');
+  const evidenceDetail=lab.querySelector('#release-evidence-detail');
   const rows=[...lab.querySelectorAll('.release-row')];
   const list=new Intl.ListFormat('en',{style:'long',type:'conjunction'});
   function render() {
-    const values=scores[scenarios.querySelector(':checked').value];
+    const scenario=scenarios.querySelector(':checked').value;
+    const values=scores[scenario];
+    const [query,detail]=evidence[scenario];
+    evidenceQuery.textContent=query;
+    evidenceDetail.textContent=detail;
     const limit=Number(tolerance.value);
     const limitLabel=limit+' '+(limit===1?'point':'points');
     output.value=limitLabel;
