@@ -1,10 +1,18 @@
-# mamanthkondapalli.github.io
+# Mamanth Kondapalli | AI Engineering Portfolio
 
-Personal portfolio — Machine Learning & Data Engineer.
+I build and evaluate systems for generative AI, retrieval-augmented generation (RAG), and applied machine learning. [Explore the live portfolio](https://mamanthkondapalli.github.io/).
 
-Live at **https://mamanthkondapalli.github.io**
+## Try the demos
 
-Single static page (no build step): the site is styled as a live observability
-dashboard — terminal hero, telemetry metric counters, career rendered as a
-pipeline DAG, and projects presented as deployed services with status badges.
-Dark theme, JetBrains Mono + Inter, respects `prefers-reduced-motion`.
+| Demo | What to look for |
+| --- | --- |
+| [RAG Release Lab](https://mamanthkondapalli.github.io/#release-lab) | Switch retrieval scenarios to see how recall can stay high while the demo cites the wrong source. [Reproduce the checks in GitHub Actions](https://github.com/Mamanthkondapalli/rag-release-gate/actions/runs/49120978005). |
+| [Document Chatbot](https://mamanthkondapalli.github.io/#project-rag) | Inspect ranked sources and see when the retrieval demo declines to cite unsupported evidence. |
+| [Healthcare Risk](https://mamanthkondapalli.github.io/#project-health) | Move the classification threshold to see the precision–recall trade-off. |
+| [Inventory Forecasting](https://mamanthkondapalli.github.io/#project-inventory) | Try the reorder simulator and compare Prophet with a seasonal-naive baseline on rolling holdouts. |
+
+These are independent projects. The browser demos use sample or synthetic data and don't report production results.
+
+## Run locally
+
+Serve this repository from its root with `python3 -m http.server 8000`, then open `http://localhost:8000`. The site is static and has no build step.
