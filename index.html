@@ -208,22 +208,28 @@ body{isolation:isolate}
  .hero-line{margin-top:1.1rem}
  .intro-inner{min-height:0;padding-block:.95rem}
 }
-/* Signal field and project wayfinding; colors and text scale inherit the site theme. */
+/* The ambient field loops continuously, without competing with the page content. */
 .signal-field{position:absolute;right:-3%;top:0;width:min(78vw,1040px);height:100%;opacity:.88;mask-image:linear-gradient(90deg,transparent,#000 28%)}
-.signal-sweep{opacity:0;stroke-dasharray:23 100;stroke-dashoffset:25}
-@keyframes signal-once{
-  0%{opacity:0;stroke-dashoffset:25}
-  18%{opacity:.72}
-  75%{opacity:.62}
-  100%{opacity:0;stroke-dashoffset:-108}
+.signal-sweep{opacity:0;stroke-dasharray:18 82;stroke-dashoffset:0}
+.signal-sweep--secondary{stroke-dasharray:12 88}
+.signal-sweep--tertiary{stroke-dasharray:9 91}
+/* Each pathLength is 100; travelling one full dash period makes the reset invisible. */
+@keyframes signal-flow{
+  from{stroke-dashoffset:0}
+  to{stroke-dashoffset:-100}
 }
-@keyframes field-settle{
-  from{transform:translate3d(18px,-13px,0)}
-  to{transform:translate3d(0,0,0)}
+/* The oversized background drifts and returns to the same position each cycle. */
+@keyframes contour-orbit{
+  0%,100%{transform:translate3d(0,0,0)}
+  25%{transform:translate3d(16px,-10px,0)}
+  50%{transform:translate3d(0,-18px,0)}
+  75%{transform:translate3d(-16px,-10px,0)}
 }
 @media(prefers-reduced-motion:no-preference){
-  .signal-sweep{animation:signal-once 4.6s ease-in-out 1 both}
-  .ambient-contours::before{animation:field-settle 4.6s ease-out 1 both}
+  .signal-sweep{opacity:.68;animation:signal-flow 14s linear infinite}
+  .signal-sweep--secondary{opacity:.47;animation-duration:18s;animation-delay:-6s}
+  .signal-sweep--tertiary{opacity:.36;animation-duration:22s;animation-delay:-13s}
+  .ambient-contours::before{animation:contour-orbit 24s ease-in-out infinite}
 }
 .showcase-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:0 0 1.2rem}
 .showcase-link{min-width:0;display:grid;grid-template-columns:2.15rem minmax(0,1fr) auto;align-items:center;gap:.7rem;min-height:5.15rem;padding:.75rem;border:1px solid var(--line);border-radius:.68rem;background:#18211c;color:var(--ink);text-decoration:none;transition:background .18s,border-color .18s}
@@ -307,6 +313,12 @@ body{isolation:isolate}
           <stop offset=".48" stop-color="#c5fa93" stop-opacity=".37"/>
           <stop offset="1" stop-color="#c5fa93" stop-opacity=".07"/>
         </linearGradient>
+        <linearGradient id="signal-energy" x1="0" y1="1" x2="1" y2="0">
+          <stop stop-color="#c5fa93" stop-opacity="0"/>
+          <stop offset=".24" stop-color="#c5fa93" stop-opacity=".75"/>
+          <stop offset=".65" stop-color="#c5fa93" stop-opacity=".9"/>
+          <stop offset="1" stop-color="#c5fa93" stop-opacity="0"/>
+        </linearGradient>
       </defs>
       <ellipse cx="600" cy="235" rx="290" ry="240" fill="url(#signal-halo)" opacity=".65"/>
       <g fill="none" stroke="url(#signal-ink)" stroke-width="1.15">
@@ -324,7 +336,11 @@ body{isolation:isolate}
         <circle cx="746" cy="237" r="2" opacity=".37"/>
         <circle cx="506" cy="457" r="2.5" opacity=".3"/>
       </g>
-      <path class="signal-sweep" pathLength="100" d="M72 500 C222 483 244 280 397 273 S597 335 720 178 L844 35" fill="none" stroke="#c5fa93" stroke-width="2" stroke-linecap="round"/>
+      <g fill="none" stroke="url(#signal-energy)" stroke-width="2" stroke-linecap="round">
+        <path class="signal-sweep" pathLength="100" d="M72 500 C222 483 244 280 397 273 S597 335 720 178 L844 35"/>
+        <path class="signal-sweep signal-sweep--secondary" pathLength="100" d="M118 543 C265 531 281 339 434 332 S633 383 746 237 L867 94"/>
+        <path class="signal-sweep signal-sweep--tertiary" pathLength="100" d="M153 587 C303 566 324 405 470 395 S671 439 773 305 L884 167"/>
+      </g>
     </svg>
   </div>
   <a class="skip-link" href="#main">Skip to content</a>
