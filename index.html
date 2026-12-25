@@ -102,32 +102,28 @@
 @media(max-width:700px){.release-body{grid-template-columns:1fr}.release-verdict span{font-size:.68rem}}
 /* Editorial design system: one visual language across the entire portfolio. */
 :root{color-scheme:dark;--paper:#101315;--white:#171c1f;--ink:#f2f5ee;--muted:#b3bfb9;--line:#35403c;--blue:#baf285;--blue-dark:#d8ffb7;--lime:#c5fa93;--mist:#202825;--display:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--sans:var(--display);--mono:ui-monospace,'SFMono-Regular',Consolas,monospace;--max:1150px}
-body{background:var(--paper);line-height:1.65}
-/* Decorative contour layers: leave the glow and all page content still. */
-body::before,.about-section::before,.ambient-contours,.ambient-contours::before{
+/* A restrained compute-grid motif carries through the portfolio's calmer sections. */
+body{background:var(--paper);background-image:radial-gradient(circle,#c5fa9309 1px,transparent 1px);background-size:34px 34px;line-height:1.65}
+body::before,.about-section::before,.ambient-network{
   content:"";position:absolute;pointer-events:none;z-index:-1;
 }
-body::before,.ambient-contours{
+body::before,.ambient-network{
   inset:0 0 auto;height:clamp(560px,72vw,860px);
-  mask-image:linear-gradient(#000 0%,#000 42%,transparent 100%);
+  mask-image:linear-gradient(#000 0%,#000 57%,transparent 100%);
 }
-body::before{background:radial-gradient(ellipse at 78% 0%,#273828 0,transparent 62%)}
-.ambient-contours{overflow:hidden}
-.ambient-contours::before{
-  inset:-38px -64px;
-  background:
-    repeating-radial-gradient(ellipse 92% 70% at 108% -15%,transparent 0 32px,#c5fa9314 33px,#c5fa9314 34px,transparent 35px 47px),
-    repeating-radial-gradient(ellipse 68% 115% at 92% -68%,transparent 0 43px,#c5fa930b 44px,transparent 45px 68px);
+body::before{
+  background:radial-gradient(ellipse at 84% 28%,#263a2d 0,transparent 54%),linear-gradient(105deg,#101315 18%,transparent 75%);
 }
+.ambient-network{overflow:hidden}
 .about-section{position:relative;isolation:isolate}
 .about-section::before{
   inset:0;
-  background:repeating-radial-gradient(ellipse 65% 103% at -15% 91%,transparent 0 28px,#c5fa930d 29px,#c5fa930d 30px,transparent 31px 46px);
+  background:radial-gradient(circle,#c5fa931a 1px,transparent 1.5px) 0 0 / 34px 34px;
   mask-image:radial-gradient(ellipse 75% 95% at 5% 65%,#000,transparent 78%);
 }
 .hero{position:relative}
 @media(max-width:640px){
-  body::before,.ambient-contours{height:570px;mask-image:linear-gradient(#000 0%,#0009 44%,transparent 98%)}
+  body::before,.ambient-network{height:570px;mask-image:linear-gradient(#000 0%,#000c 48%,transparent 98%)}
 }
 body{isolation:isolate}
 ::selection{color:#111b14;background:#c5fa93}
@@ -208,28 +204,33 @@ body{isolation:isolate}
  .hero-line{margin-top:1.1rem}
  .intro-inner{min-height:0;padding-block:.95rem}
 }
-/* The ambient field loops continuously, without competing with the page content. */
-.signal-field{position:absolute;right:-3%;top:0;width:min(78vw,1040px);height:100%;opacity:.88;mask-image:linear-gradient(90deg,transparent,#000 28%)}
-.signal-sweep{opacity:0;stroke-dasharray:18 82;stroke-dashoffset:0}
-.signal-sweep--secondary{stroke-dasharray:12 88}
-.signal-sweep--tertiary{stroke-dasharray:9 91}
-/* Each pathLength is 100; travelling one full dash period makes the reset invisible. */
-@keyframes signal-flow{
+/* Abstract deployed AI architecture: routed links, packets and breathing node halos. */
+.network-field{position:absolute;right:-2%;top:0;width:min(88vw,1120px);height:100%;opacity:.94;mask-image:linear-gradient(90deg,transparent 5%,#0005 35%,#000 65%)}
+.network-packet{opacity:0;stroke-dasharray:3.5 96.5;stroke-dashoffset:0}
+.network-halo{opacity:.32}
+.network-bloom{opacity:.62}
+/* All packet routes have pathLength=100; dash periods match exactly at every reset. */
+@keyframes network-transmit{
   from{stroke-dashoffset:0}
   to{stroke-dashoffset:-100}
 }
-/* The oversized background drifts and returns to the same position each cycle. */
-@keyframes contour-orbit{
-  0%,100%{transform:translate3d(0,0,0)}
-  25%{transform:translate3d(16px,-10px,0)}
-  50%{transform:translate3d(0,-18px,0)}
-  75%{transform:translate3d(-16px,-10px,0)}
+@keyframes network-breathe{
+  0%,100%{opacity:.28}
+  50%{opacity:.72}
+}
+@keyframes network-glow{
+  0%,100%{opacity:.54}
+  50%{opacity:.76}
 }
 @media(prefers-reduced-motion:no-preference){
-  .signal-sweep{opacity:.68;animation:signal-flow 14s linear infinite}
-  .signal-sweep--secondary{opacity:.47;animation-duration:18s;animation-delay:-6s}
-  .signal-sweep--tertiary{opacity:.36;animation-duration:22s;animation-delay:-13s}
-  .ambient-contours::before{animation:contour-orbit 24s ease-in-out infinite}
+  .network-packet{opacity:.88;animation:network-transmit 9s linear infinite}
+  .network-packet--b{animation-duration:11s;animation-delay:-4s}
+  .network-packet--c{animation-duration:13s;animation-delay:-8s}
+  .network-packet--d{animation-duration:8s;animation-delay:-3s}
+  .network-packet--e{animation-duration:12s;animation-delay:-9s}
+  .network-halo{animation:network-breathe 6s ease-in-out infinite}
+  .network-halo--late{animation-delay:-3s}
+  .network-bloom{animation:network-glow 14s ease-in-out infinite}
 }
 .showcase-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:0 0 1.2rem}
 .showcase-link{min-width:0;display:grid;grid-template-columns:2.15rem minmax(0,1fr) auto;align-items:center;gap:.7rem;min-height:5.15rem;padding:.75rem;border:1px solid var(--line);border-radius:.68rem;background:#18211c;color:var(--ink);text-decoration:none;transition:background .18s,border-color .18s}
@@ -257,7 +258,7 @@ body{isolation:isolate}
   .showcase-link{min-height:3.6rem;padding:.56rem .75rem}
 }
 @media(max-width:640px){
-  .signal-field{right:-36%;width:108%;opacity:.59}
+  .network-field{right:-26%;width:138%;opacity:.66;mask-image:linear-gradient(90deg,transparent,#0006 43%,#000 72%)}
   .architecture-list{grid-template-columns:1fr}
 }
 
@@ -301,45 +302,81 @@ body{isolation:isolate}
   
 </head>
 <body>
-  <div class="ambient-contours" aria-hidden="true">
-    <svg class="signal-field" viewBox="0 0 850 650" preserveAspectRatio="xMidYMid slice" focusable="false">
+  <div class="ambient-network" aria-hidden="true">
+    <svg class="network-field" viewBox="0 0 1040 650" preserveAspectRatio="xMaxYMid slice" focusable="false">
       <defs>
-        <radialGradient id="signal-halo">
-          <stop stop-color="#c5fa93" stop-opacity=".22"/>
-          <stop offset="1" stop-color="#c5fa93" stop-opacity="0"/>
+        <pattern id="network-grid" width="34" height="34" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="1" fill="#c5fa93" opacity=".16"/>
+        </pattern>
+        <radialGradient id="network-core">
+          <stop stop-color="#c5fa93" stop-opacity=".18"/>
+          <stop offset=".52" stop-color="#83b981" stop-opacity=".08"/>
+          <stop offset="1" stop-color="#83b981" stop-opacity="0"/>
         </radialGradient>
-        <linearGradient id="signal-ink" x1="0" y1="1" x2="1" y2="0">
-          <stop stop-color="#c5fa93" stop-opacity="0"/>
-          <stop offset=".48" stop-color="#c5fa93" stop-opacity=".37"/>
-          <stop offset="1" stop-color="#c5fa93" stop-opacity=".07"/>
-        </linearGradient>
-        <linearGradient id="signal-energy" x1="0" y1="1" x2="1" y2="0">
-          <stop stop-color="#c5fa93" stop-opacity="0"/>
-          <stop offset=".24" stop-color="#c5fa93" stop-opacity=".75"/>
-          <stop offset=".65" stop-color="#c5fa93" stop-opacity=".9"/>
-          <stop offset="1" stop-color="#c5fa93" stop-opacity="0"/>
-        </linearGradient>
       </defs>
-      <ellipse cx="600" cy="235" rx="290" ry="240" fill="url(#signal-halo)" opacity=".65"/>
-      <g fill="none" stroke="url(#signal-ink)" stroke-width="1.15">
-        <path d="M72 500 C222 483 244 280 397 273 S597 335 720 178 L844 35"/>
-        <path d="M118 543 C265 531 281 339 434 332 S633 383 746 237 L867 94"/>
-        <path d="M153 587 C303 566 324 405 470 395 S671 439 773 305 L884 167"/>
-        <path d="M218 627 C360 601 366 478 506 457 S710 495 795 372 L879 265"/>
-        <path d="M260 397 C311 301 304 166 443 132 S670 178 726 52"/>
+      <rect width="1040" height="650" fill="url(#network-grid)"/>
+      <ellipse class="network-bloom" cx="690" cy="278" rx="350" ry="300" fill="url(#network-core)"/>
+      <!-- Secondary routes establish a distributed topology without competing with the main paths. -->
+      <g fill="none" stroke="#8da88a" stroke-width="1" opacity=".34" stroke-linejoin="round">
+        <path d="M422 98 H500 L544 142 V213 L584 253"/>
+        <path d="M326 298 V352 L380 406 H460"/>
+        <path d="M360 433 V514 H545 L603 456 V385"/>
+        <path d="M799 87 V46 H1000"/>
+        <path d="M928 154 V220 L986 278 V333"/>
+        <path d="M836 422 V526 L890 580 H1014"/>
+        <path d="M880 466 V522 H964"/>
       </g>
-      <g fill="#c5fa93">
-        <circle cx="397" cy="273" r="3" opacity=".52"/>
-        <circle cx="434" cy="332" r="2.5" opacity=".38"/>
-        <circle cx="470" cy="395" r="2.5" opacity=".35"/>
-        <circle cx="720" cy="178" r="3" opacity=".48"/>
-        <circle cx="746" cy="237" r="2" opacity=".37"/>
-        <circle cx="506" cy="457" r="2.5" opacity=".3"/>
+      <!-- Ingestion, shared retrieval/orchestration hub, and routed deployment destinations. -->
+      <g fill="none" stroke="#a1c99a" stroke-width="1.45" opacity=".52" stroke-linejoin="round">
+        <path d="M300 160 H410 L460 210 H540 L608 278 H690"/>
+        <path d="M326 298 H470 L490 278 H690"/>
+        <path d="M360 433 H460 L525 368 H600 L690 278"/>
+        <path d="M544 78 V152 L607 215 V244 L641 278 H690"/>
+        <path d="M690 278 H760 L815 223 V154 H928"/>
+        <path d="M690 278 H785 L840 333 H986"/>
+        <path d="M690 278 V351 L761 422 H836 L880 466 H964"/>
+        <path d="M690 278 L740 228 V146 L799 87 H924"/>
       </g>
-      <g fill="none" stroke="url(#signal-energy)" stroke-width="2" stroke-linecap="round">
-        <path class="signal-sweep" pathLength="100" d="M72 500 C222 483 244 280 397 273 S597 335 720 178 L844 35"/>
-        <path class="signal-sweep signal-sweep--secondary" pathLength="100" d="M118 543 C265 531 281 339 434 332 S633 383 746 237 L867 94"/>
-        <path class="signal-sweep signal-sweep--tertiary" pathLength="100" d="M153 587 C303 566 324 405 470 395 S671 439 773 305 L884 167"/>
+      <!-- Short data packets travel along complete routes, continuously and independently. -->
+      <g fill="none" stroke="#c5fa93" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path class="network-packet" pathLength="100" d="M300 160 H410 L460 210 H540 L608 278 H690"/>
+        <path class="network-packet network-packet--b" pathLength="100" d="M360 433 H460 L525 368 H600 L690 278"/>
+        <path class="network-packet network-packet--c" pathLength="100" d="M690 278 H760 L815 223 V154 H928"/>
+        <path class="network-packet network-packet--d" pathLength="100" d="M690 278 H785 L840 333 H986"/>
+        <path class="network-packet network-packet--e" pathLength="100" d="M690 278 V351 L761 422 H836 L880 466 H964"/>
+      </g>
+      <!-- Junction halos form a second, slow-moving layer; the topology never shifts. -->
+      <g fill="none" stroke="#c5fa93" stroke-width="1.1">
+        <circle class="network-halo" cx="460" cy="210" r="11"/>
+        <circle class="network-halo network-halo--late" cx="525" cy="368" r="11"/>
+        <circle class="network-halo" cx="815" cy="154" r="12"/>
+        <circle class="network-halo network-halo--late" cx="840" cy="333" r="12"/>
+        <circle class="network-halo" cx="880" cy="466" r="11"/>
+        <circle class="network-halo network-halo--late" cx="690" cy="278" r="39"/>
+      </g>
+      <g fill="#17251c" stroke="#a0d38d" stroke-width="1.3">
+        <rect x="293" y="153" width="14" height="14" rx="3" opacity=".58"/>
+        <rect x="319" y="291" width="14" height="14" rx="3" opacity=".65"/>
+        <rect x="353" y="426" width="14" height="14" rx="3" opacity=".58"/>
+        <rect x="538" y="72" width="12" height="12" rx="2" opacity=".65"/>
+        <circle cx="460" cy="210" r="4.5" opacity=".84"/>
+        <circle cx="525" cy="368" r="4.5" opacity=".84"/>
+        <circle cx="815" cy="154" r="5" opacity=".91"/>
+        <circle cx="840" cy="333" r="5" opacity=".91"/>
+        <circle cx="880" cy="466" r="4.5" opacity=".84"/>
+        <rect x="918" y="144" width="20" height="20" rx="4" opacity=".9"/>
+        <rect x="976" y="323" width="20" height="20" rx="4" opacity=".9"/>
+        <rect x="954" y="456" width="20" height="20" rx="4" opacity=".9"/>
+        <rect x="917" y="80" width="14" height="14" rx="3" opacity=".8"/>
+        <rect x="672" y="260" width="36" height="36" rx="8" opacity=".98" transform="rotate(45 690 278)"/>
+        <rect x="682" y="270" width="16" height="16" rx="3" fill="#b9ec99" stroke="none" transform="rotate(45 690 278)"/>
+      </g>
+      <g fill="#b9ec99" opacity=".66">
+        <circle cx="410" cy="160" r="2.5"/><circle cx="540" cy="210" r="2.5"/>
+        <circle cx="470" cy="298" r="2.5"/><circle cx="600" cy="368" r="2.5"/>
+        <circle cx="607" cy="215" r="2.5"/><circle cx="760" cy="278" r="2.5"/>
+        <circle cx="785" cy="278" r="2.5"/><circle cx="761" cy="422" r="2.5"/>
+        <circle cx="799" cy="87" r="2.5"/>
       </g>
     </svg>
   </div>
