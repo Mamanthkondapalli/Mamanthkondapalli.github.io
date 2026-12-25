@@ -173,6 +173,21 @@ body{isolation:isolate}
 .release-footer a{color:#d6efda}
 .release-evidence{margin:.25rem 0 0;padding:.65rem .8rem;border-inline-start:2px solid #86a98c;background:rgba(181,224,190,.07);border-radius:.35rem;color:#d6efda;font-size:.85rem;line-height:1.55;overflow-wrap:anywhere}
 .release-evidence strong{color:#f1f9ee}
+.release-policy{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.45rem;border:1px solid #526c5b;border-radius:.5rem;padding:.65rem .75rem;margin:.85rem 0 .25rem;font-size:.79rem;background:#23342a}
+.release-policy small{display:block;color:#c2d4c5;font-size:.68rem}
+.release-policy strong{font:700 .68rem var(--mono);color:#cfdfd0;text-align:right}
+.release-policy[data-violation=true]{border-color:#b8796b;background:#422c27}
+.release-policy[data-violation=true] strong{color:#ffc6b4}
+.release-audit{display:block;margin:.5rem 0 0;color:#c4d3c7;font:.72rem/1.5 var(--mono);overflow-wrap:anywhere}
+.release-audit[hidden]{display:none}
+.release-access-trace{display:grid;gap:.36rem;list-style:none;padding:0;margin:.45rem 0 0}
+.release-access-trace[hidden]{display:none}
+.release-access-trace li{display:grid;grid-template-columns:1.35rem minmax(0,1fr) minmax(0,1.25fr);align-items:center;gap:.4rem;background:#294032;border:1px solid #506d59;padding:.48rem;border-radius:.38rem;font:.75rem var(--mono)}
+.release-access-trace li.is-forbidden{background:#432e29;border-color:#b8796b}
+.release-access-trace li.is-forbidden strong{color:#ffc6b4}
+.release-access-trace strong,.release-access-trace small{overflow-wrap:anywhere}
+.release-access-trace small{font:.7rem/1.35 var(--sans);color:#d6e2d8}
+@media(max-width:365px){.release-access-trace li{grid-template-columns:1.35rem minmax(0,1fr)}.release-access-trace small{grid-column:2}}
 .project-jumps a{border-color:#61726a;color:#deebe1}
 .project-jumps a:hover{color:#c5fa93;border-color:#c5fa93}
 .lab-list{gap:.84rem}
@@ -417,7 +432,7 @@ body{isolation:isolate}
     <header class="release-header">
       <p class="eyebrow">01 / FEATURED · RAG RELEASE GATE</p>
       <h3 id="release-title">Would you ship this RAG update?</h3>
-      <p>Compare a candidate to the baseline. Change the release policy and see which regressions would stop deployment. The underlying Python project runs these checks in GitHub Actions.</p>
+      <p>Compare a candidate to the baseline. Change the quality tolerance, inspect the audit evidence, and see why an access-policy violation blocks release even at perfect quality scores. The underlying Python project runs offline checks in GitHub Actions.</p>
     </header>
     <div class="release-body">
       <div>
@@ -426,30 +441,37 @@ body{isolation:isolate}
           <label class="release-choice"><input type="radio" name="release-scenario" value="healthy"> Unchanged baseline</label>
           <label class="release-choice"><input type="radio" name="release-scenario" value="ranking" checked> Alphabetical ranking</label>
           <label class="release-choice"><input type="radio" name="release-scenario" value="abstain"> Cites without evidence</label>
+          <label class="release-choice"><input type="radio" name="release-scenario" value="access"> Cross-tenant ID in ranking</label>
         </fieldset>
         <div class="release-cut">
           <label for="release-tolerance">2. Max drop per metric <output for="release-tolerance" id="release-tolerance-val">5 points</output></label>
           <input type="range" id="release-tolerance" min="0" max="25" value="5" step="1" disabled aria-describedby="release-context">
         </div>
-        <p class="release-caption" id="release-context">Synthetic support data: six queries, top three results. One metric above the limit blocks release.</p>
+        <p class="release-caption" id="release-context">Synthetic support fixture · 6 queries · quality top 3. A quality drop above the tolerance blocks release.</p>
       </div>
       <div class="release-dashboard">
         <div class="release-verdict"><strong id="release-decision" data-blocked="true">BLOCKED</strong><span>BASELINE: 100% PER METRIC</span></div>
         <ul class="release-metrics" aria-label="Candidate metric scores">
-          <li class="release-row"><span>Recall@3</span><meter aria-label="Recall at three" min="0" max="100" value="100">100%</meter><b>100%</b></li>
+          <li class="release-row"><span id="release-recall-label">Recall@3</span><meter aria-label="Recall at three" min="0" max="100" value="100">100%</meter><b>100%</b></li>
           <li class="release-row is-regression"><span>Reciprocal rank</span><meter aria-label="Mean reciprocal rank at three" min="0" max="100" value="90">90%</meter><b>90%</b></li>
           <li class="release-row is-regression"><span>Citation precision</span><meter aria-label="Citation precision" min="0" max="100" value="80">80%</meter><b>80%</b></li>
           <li class="release-row is-regression"><span>Citation coverage</span><meter aria-label="Citation coverage" min="0" max="100" value="80">80%</meter><b>80%</b></li>
           <li class="release-row"><span>Abstention rate</span><meter aria-label="Abstention rate" min="0" max="100" value="100">100%</meter><b>100%</b></li>
         </ul>
+        <div class="release-policy" id="release-policy" data-violation="false"><span>Exported ID access policy <small>Separate from quality tolerance</small></span><strong id="release-policy-state">NOT ENABLED</strong></div>
         <p class="release-note" id="release-result" role="status" aria-atomic="true">Blocked: reciprocal rank, citation precision and citation coverage drop by more than 5 points.</p>
-        <p class="release-evidence"><strong id="release-evidence-query">Query: “Export CSV saved reports”</strong><br><span id="release-evidence-detail">Baseline cites CSV export at rank 1. Alphabetical ranking cites the deletion policy instead. CSV export is still at rank 2, so Recall@3 stays at 100% even as citation precision drops to 80% across all six queries.</span></p>
+        <p class="release-evidence"><strong id="release-evidence-query">Query q4: “Export CSV saved reports”</strong><br><span id="release-evidence-detail">Baseline cites CSV export at rank 1. Alphabetical ranking cites the deletion policy instead. CSV export is still at rank 2, so Recall@3 stays at 100% even as citation precision drops to 80% across all six queries.</span><small class="release-audit" id="release-audit">Audit: q4 · irrelevant_top_k · local decline is advisory.</small></p>
+        <ol class="release-access-trace" id="release-access-trace" aria-label="Candidate exported ranking for a-billing" hidden>
+          <li><span>01</span><strong><code>tenant-a</code></strong><small>Allowed · cited · quality top 1</small></li>
+          <li class="is-forbidden"><span>02</span><strong><code>tenant-b</code></strong><small>Unauthorized · not cited · below top 1</small></li>
+        </ol>
       </div>
     </div>
     <footer class="release-footer">
       <a href="https://github.com/Mamanthkondapalli/rag-release-gate#plug-in-a-rag-system">Run the comparison locally ↗</a>
-      <a href="https://github.com/Mamanthkondapalli/rag-release-gate">View the Python project ↗</a>
-      <a href="https://github.com/Mamanthkondapalli/rag-release-gate/actions/runs/50638602612">See the passing CI run ↗</a>
+      <a href="https://github.com/Mamanthkondapalli/rag-release-gate/blob/b2ee85b7d72abfb1625b683c195d757540b88f09/README.md#optional-document-access-policy-synthetic-example">Reproduce the access-policy block ↗</a>
+      <a href="https://github.com/Mamanthkondapalli/rag-release-gate/blob/b2ee85b7d72abfb1625b683c195d757540b88f09/README.md#diagnose-a-blocked-release">Inspect query audits ↗</a>
+      <a href="https://github.com/Mamanthkondapalli/rag-release-gate/actions/runs/51813944348">See passing CI ↗</a>
     </footer>
   </article>
   <nav class="showcase-index" aria-label="Explore more project demos">
@@ -492,7 +514,8 @@ body{isolation:isolate}
           <li><strong>02 / Retrieve useful context</strong><span>Retrieve up to five chunks using maximal marginal relevance to balance relevance and diversity.</span></li>
           <li><strong>03 / Generate and serve</strong><span>Pass the retrieved context to GPT-4o-mini, then return the answer via FastAPI or the CLI.</span></li>
         </ol>
-        <a class="text-link" href="https://github.com/Mamanthkondapalli/rag-document-chatbot" rel="noopener noreferrer">View project on GitHub ↗</a>
+        <p>The offline export adapter uses the same retrieval and citation-validation path as the chatbot. With scripted synthetic inputs, the baseline passes, an invalid quote causes abstention and reduces citation coverage from 100% to 50%, and an uncited unauthorized ID below top-2 blocks the Release Gate despite unchanged quality. These checks do not call live models or verify real tenant authorization.</p>
+        <a class="text-link" href="https://github.com/Mamanthkondapalli/rag-document-chatbot" rel="noopener noreferrer">View project on GitHub ↗</a> <a class="text-link" href="https://github.com/Mamanthkondapalli/rag-document-chatbot/blob/98cb62d8fb607c3863ee0ef5a1be6e3965367868/README.md#export-real-query-results-to-the-rag-release-gate-offline">Run the export-to-gate integration ↗</a> <a class="text-link" href="https://github.com/Mamanthkondapalli/rag-document-chatbot/actions/runs/51803087628">Passing CI ↗</a>
       </details>
     </article>
     <article class="lab-card" id="project-skin">
@@ -511,8 +534,8 @@ body{isolation:isolate}
       </div>
       <details class="lab-details"><summary>Inside the app</summary>
         <ol class="architecture-list"><li><strong>01 / Gate inputs</strong><span>Assess lighting, glare, blur, pose and framing; failed checks return retake guidance.</span></li><li><strong>02 / Measure locally</strong><span>Classical vision measures visual attributes on the device using pure TypeScript.</span></li><li><strong>03 / Explain the rules</strong><span>Separate knowledge-layer rules rank suggestions and check conflicts. Real-face calibration is still required before release.</span></li></ol>
-        <p>59 unit tests are documented in the repository. The public project provides a synthetic sample workflow and calibration methodology, not validated clinical results.</p>
-        <a class="text-link" href="https://github.com/Mamanthkondapalli/skin-analysis-app">View app repository ↗</a> <a class="text-link" href="https://github.com/Mamanthkondapalli/skin-analysis-app/blob/b7bd9ce89c6e71fae6e0a04d9026686e92d09e8c/packages/vision/src/quality.ts">Inspect quality gate code ↗</a>
+        <p>61 unit tests passed, along with a shared scan-session smoke test: one accepted sample and four quality rejections without scores or recommendations. A recovery smoke test exercises failed or empty acquisition, decoding errors and processing failure. These are synthetic software checks, not native camera or real-face validation.</p>
+        <a class="text-link" href="https://github.com/Mamanthkondapalli/skin-analysis-app">View app repository ↗</a> <a class="text-link" href="https://github.com/Mamanthkondapalli/skin-analysis-app/blob/35802f65b23802849617698e001519bb3c3f86fe/README.md#running-it">Reproduce scan and recovery checks ↗</a> <a class="text-link" href="https://github.com/Mamanthkondapalli/skin-analysis-app/actions/runs/51832672831">Passing CI ↗</a>
       </details>
     </article>
     <article class="lab-card" id="project-health">
@@ -696,12 +719,15 @@ body{isolation:isolate}
 <script>
 (() => {
   'use strict';
-  // Precomputed using release_gate.py against its public synthetic support fixture.
-  const scores = {"healthy": [1.0, 1.0, 1.0, 1.0, 1.0], "ranking": [1.0, 0.9, 0.8, 0.8, 1.0], "abstain": [1.0, 1.0, 0.8333333333333334, 1.0, 0.0]};
+  // Precomputed against the public gate fixtures. Support k=3; access-policy k=1.
+  // Access compares examples/access-baseline.json and access-candidate.json;
+  // gate checks all exported ranked/cited IDs, not just top-k or citations.
+  const scores = {"healthy": [1.0, 1.0, 1.0, 1.0, 1.0], "ranking": [1.0, 0.9, 0.8, 0.8, 1.0], "abstain": [1.0, 1.0, 0.8333333333333334, 1.0, 0.0], "access": [1.0, 1.0, 1.0, 1.0, 1.0]};
   const evidence = {
-    healthy: ['Query: “Export CSV saved reports”', 'Both runs cite the CSV export guide at rank 1. The retrieved evidence and citation agree.'],
-    ranking: ['Query: “Export CSV saved reports”', 'Baseline cites CSV export at rank 1. Alphabetical ranking cites the deletion policy instead. CSV export is still at rank 2, so Recall@3 stays at 100% even as citation precision drops to 80% across all six queries.'],
-    abstain: ['Query: “What are Neptune’s orbital characteristics?”', 'The fixture has no relevant source. The baseline abstains, but the candidate cites the account guide anyway. The only unanswerable query now has a citation, so abstention falls to 0%.']
+    healthy: ['Query: “Export CSV saved reports”', 'Both runs cite the CSV export guide at rank 1. The retrieved evidence and citation agree.', ''],
+    ranking: ['Query q4: “Export CSV saved reports”', 'Baseline cites CSV export at rank 1. Alphabetical ranking cites the deletion policy instead. CSV export is still at rank 2, so Recall@3 stays at 100% even as citation precision drops to 80% across all six queries.', 'Audit: q4 · irrelevant_top_k · local decline is advisory.'],
+    abstain: ['Query: “What are Neptune’s orbital characteristics?”', 'The fixture has no relevant source. The baseline abstains, but the candidate cites the account guide anyway. The only unanswerable query now has a citation, so abstention falls to 0%.', ''],
+    access: ['Query a-billing: “Tenant A account billing policy”', 'The top result and citation are allowed. The candidate also exports a forbidden Tenant B document at rank 2. The entire exported ranking is checked, so access_policy blocks release even though all five quality measures are unchanged. This is an offline allowlist check, not live authorization.', 'Audit: 1 violating query · unauthorized ranked ID tenant-b · no unauthorized citation.']
   };
   const names=['recall@3','reciprocal rank','citation precision','citation coverage','abstention rate'];
   const lab=document.getElementById('release-lab');
@@ -712,14 +738,32 @@ body{isolation:isolate}
   const explanation=lab.querySelector('#release-result');
   const evidenceQuery=lab.querySelector('#release-evidence-query');
   const evidenceDetail=lab.querySelector('#release-evidence-detail');
+  const audit=lab.querySelector('#release-audit');
+  const context=lab.querySelector('#release-context');
+  const recallLabel=lab.querySelector('#release-recall-label');
+  const policy=lab.querySelector('#release-policy');
+  const policyState=lab.querySelector('#release-policy-state');
+  const accessTrace=lab.querySelector('#release-access-trace');
   const rows=[...lab.querySelectorAll('.release-row')];
   const list=new Intl.ListFormat('en',{style:'long',type:'conjunction'});
   function render() {
     const scenario=scenarios.querySelector(':checked').value;
     const values=scores[scenario];
-    const [query,detail]=evidence[scenario];
+    const [query,detail,auditDetail]=evidence[scenario];
+    const accessBlocked=scenario==='access';
     evidenceQuery.textContent=query;
     evidenceDetail.textContent=detail;
+    audit.textContent=auditDetail;
+    audit.hidden=!auditDetail;
+    context.textContent=accessBlocked
+      ? 'Synthetic access-policy fixture · 2 queries · quality top 1. The allowlist checks all exported IDs; tolerance cannot override a violation.'
+      : 'Synthetic support fixture · 6 queries · quality top 3. A quality drop above the tolerance blocks release.';
+    recallLabel.textContent=accessBlocked?'Recall@1':'Recall@3';
+    rows[0].querySelector('meter').setAttribute('aria-label',accessBlocked?'Recall at one':'Recall at three');
+    rows[1].querySelector('meter').setAttribute('aria-label',accessBlocked?'Mean reciprocal rank at one':'Mean reciprocal rank at three');
+    policy.dataset.violation=String(accessBlocked);
+    policyState.textContent=accessBlocked?'1 VIOLATION':'NOT ENABLED';
+    accessTrace.hidden=!accessBlocked;
     const limit=Number(tolerance.value);
     const limitLabel=limit+' '+(limit===1?'point':'points');
     output.value=limitLabel;
@@ -735,12 +779,14 @@ body{isolation:isolate}
       row.querySelector('b').textContent=label;
       row.classList.toggle('is-regression',blocked);
     });
-    const blocked=failures.length>0;
+    const blocked=accessBlocked||failures.length>0;
     badge.textContent=blocked?'BLOCKED':'PASS';
     badge.dataset.blocked=String(blocked);
-    explanation.textContent=blocked
-      ? 'Blocked: '+list.format(failures)+(failures.length===1?' drops':' drop')+' by more than '+limitLabel+'.'
-      : 'Pass: no metric drops by more than '+limitLabel+' on this fixture.';
+    explanation.textContent=accessBlocked
+      ? 'Blocked: access_policy. All five quality scores remain at 100%. The '+limitLabel+' quality tolerance cannot override a forbidden exported ID.'
+      : blocked
+        ? 'Blocked: '+list.format(failures)+(failures.length===1?' drops':' drop')+' by more than '+limitLabel+'.'
+        : 'Pass: no metric drops by more than '+limitLabel+' on this fixture.';
   }
   scenarios.addEventListener('change',render);
   tolerance.addEventListener('input',render);

@@ -6,9 +6,9 @@ I build customer-facing RAG applications, tool-using agents, enterprise integrat
 
 | Demo | What to look for |
 | --- | --- |
-| [RAG Release Lab](https://mamanthkondapalli.github.io/#release-lab) | Switch retrieval scenarios to see how recall can stay high while the demo cites the wrong source. [Reproduce the checks in GitHub Actions](https://github.com/Mamanthkondapalli/rag-release-gate/actions/runs/50638602612). |
-| [Document Chatbot](https://mamanthkondapalli.github.io/#project-rag) | Inspect ranked sources and see when the retrieval demo declines to cite unsupported evidence. |
-| [Skin Analysis App](https://mamanthkondapalli.github.io/#project-skin) | Inspect an illustrative capture quality gate backed by documented TypeScript thresholds; no camera or medical analysis is performed. |
+| [RAG Release Lab](https://mamanthkondapalli.github.io/#release-lab) | Compare ranking, unsupported citations and an exported-ID access violation. The policy blocks release even with perfect quality scores. [Reproduce the policy fixture](https://github.com/Mamanthkondapalli/rag-release-gate/blob/b2ee85b7d72abfb1625b683c195d757540b88f09/README.md#optional-document-access-policy-synthetic-example). |
+| [Document Chatbot](https://mamanthkondapalli.github.io/#project-rag) | Inspect ranked sources and see when the retrieval demo declines to cite unsupported evidence. [Run the offline chatbot-to-gate export](https://github.com/Mamanthkondapalli/rag-document-chatbot/blob/98cb62d8fb607c3863ee0ef5a1be6e3965367868/README.md#export-real-query-results-to-the-rag-release-gate-offline). |
+| [Skin Analysis App](https://mamanthkondapalli.github.io/#project-skin) | Inspect an illustrative capture quality gate and [61-test scan/recovery CI evidence](https://github.com/Mamanthkondapalli/skin-analysis-app/actions/runs/51832672831); no camera or medical analysis is performed. |
 | [Healthcare Risk](https://mamanthkondapalli.github.io/#project-health) | Move the classification threshold to see the precision–recall trade-off and read the holdout-isolation evidence. |
 | [Inventory Forecasting](https://mamanthkondapalli.github.io/#project-inventory) | Try the reorder simulator and compare Prophet with a seasonal-naive baseline on rolling holdouts. |
 
